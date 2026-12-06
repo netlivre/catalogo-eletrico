@@ -219,10 +219,9 @@
                     <select id="categoryFilter" onchange="filterComponents()" class="text-xs font-mono bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md px-2 py-1 text-slate-700 dark:text-slate-300 focus:outline-none">
                         <option value="ALL">Todas Categorias</option>
                         <option value="Proteção">Proteção</option>
-                        <option value="Manobra e Comando">Manobra e Comando</option>
-                        <option value="Medição e Transformação">Medição / Trafo</option>
-                        <option value="Máquinas e Potência">Máquinas / Potência</option>
-                        <option value="Sinalização e Botoeiras">Sinalização / Botoeiras</option>
+                        <option value="Comando">Comando</option>
+                        <option value="Potência">Potência</option>
+                        <option value="Sensores/Medição">Sensores/Medição</option>
                     </select>
                 </div>
 
@@ -276,14 +275,30 @@
                                 </span>
                             </div>
 
-                            <!-- Seletor de Modo de Visualização SVG -->
-                            <div class="inline-flex rounded-lg p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
-                                <button id="btnViewSymbol" onclick="setDiagramMode('symbol')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer bg-white dark:bg-sky-600 text-slate-900 dark:text-white shadow-sm">
-                                    <i class="fa-solid fa-drafting-compass mr-1.5"></i>Simbologia IEC/ABNT
-                                </button>
-                                <button id="btnViewWiring" onclick="setDiagramMode('wiring')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                                    <i class="fa-solid fa-diagram-project mr-1.5"></i>Diagrama Esquemático
-                                </button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <!-- Controles de Zoom Vetorial -->
+                                <div class="inline-flex items-center rounded-lg p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                                    <button onclick="adjustZoom(-0.15)" title="Diminuir Zoom" class="px-2.5 py-1 rounded-md text-xs font-mono text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                                    </button>
+                                    <span id="zoomLevelLabel" class="px-2 text-[11px] font-mono text-slate-600 dark:text-slate-400 select-none">100%</span>
+                                    <button onclick="adjustZoom(0.15)" title="Aumentar Zoom" class="px-2.5 py-1 rounded-md text-xs font-mono text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    </button>
+                                    <button onclick="resetZoom()" title="Restaurar Zoom 100%" class="px-2 py-1 rounded-md text-[11px] font-mono text-sky-600 dark:text-sky-400 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                                        1:1
+                                    </button>
+                                </div>
+
+                                <!-- Seletor de Modo de Visualização SVG -->
+                                <div class="inline-flex rounded-lg p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                                    <button id="btnViewSymbol" onclick="setDiagramMode('symbol')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer bg-white dark:bg-sky-600 text-slate-900 dark:text-white shadow-sm">
+                                        <i class="fa-solid fa-drafting-compass mr-1.5"></i>Simbologia IEC/ABNT
+                                    </button>
+                                    <button id="btnViewWiring" onclick="setDiagramMode('wiring')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                                        <i class="fa-solid fa-diagram-project mr-1.5"></i>Diagrama Esquemático
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -297,18 +312,9 @@
                             </div>
 
                             <!-- SVG Renderizado Dinamicamente -->
-                            <div id="svgContainer" class="w-full h-64 sm:h-72 flex items-center justify-center p-4">
-                                <!-- SVG injetado via JS -->
-                            </div>
-
-                            <!-- Legenda de Terminais / Bornes no Rodapé do Desenho -->
-                            <div class="px-4 py-2.5 bg-white/80 dark:bg-slate-900/90 border-t border-slate-300/60 dark:border-sky-500/20 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                                <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                                    <span class="text-sky-600 dark:text-sky-400 font-bold">BORNES:</span>
-                                    <span id="compTerminals">1/L1 - 2/T1 | 3/L2 - 4/T2 | 5/L3 - 6/T3</span>
-                                </div>
-                                <div class="text-[11px] text-slate-500 dark:text-slate-400" id="compDesignation">
-                                    Letra Código: Q / F
+                            <div class="w-full h-64 sm:h-72 flex items-center justify-center p-4 overflow-auto">
+                                <div id="svgContainer" class="w-full h-full flex items-center justify-center transition-transform duration-200 origin-center">
+                                    <!-- SVG injetado via JS -->
                                 </div>
                             </div>
                         </div>
@@ -382,7 +388,7 @@
     <!-- Rodapé -->
     <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cad-panel/70 py-4 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <p class="font-mono">EletroCAD v1.0 • Repositório Estático para GitHub Pages</p>
+            <p class="font-mono">EletroCAD v1.1 • Aplicação Web Estática para GitHub Pages</p>
             <p>Simbologia baseada nas normas <span class="font-semibold text-slate-700 dark:text-slate-300">ABNT NBR 5444</span> e <span class="font-semibold text-slate-700 dark:text-slate-300">IEC 60617</span></p>
         </div>
     </footer>
@@ -417,10 +423,9 @@
                         <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Categoria *</label>
                         <select id="newCategory" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none">
                             <option value="Proteção">Proteção</option>
-                            <option value="Manobra e Comando">Manobra e Comando</option>
-                            <option value="Medição e Transformação">Medição e Transformação</option>
-                            <option value="Máquinas e Potência">Máquinas e Potência</option>
-                            <option value="Sinalização e Botoeiras">Sinalização e Botoeiras</option>
+                            <option value="Comando">Comando</option>
+                            <option value="Potência">Potência</option>
+                            <option value="Sensores/Medição">Sensores/Medição</option>
                         </select>
                     </div>
                     <div>
@@ -623,7 +628,7 @@
                 shortName: 'Contator',
                 tag: '-K1',
                 designation: 'Letra Código: K / KM',
-                category: 'Manobra e Comando',
+                category: 'Comando',
                 norm: 'IEC 60947-4-1',
                 terminals: 'Bobina: A1-A2 | Potência: 1-2, 3-4, 5-6 | Aux: 13-14 (NA), 21-22 (NF)',
                 function: 'Realizar o chaveamento (liga/desliga) remoto e frequente de cargas elétricas de alta potência (como motores, bancos de capacitores e resistências) a partir de um circuito de comando de baixa corrente.',
@@ -1009,7 +1014,7 @@
                 shortName: 'Transformador Corrente',
                 tag: '-TA1',
                 designation: 'Letra Código: T / TA',
-                category: 'Medição e Transformação',
+                category: 'Sensores/Medição',
                 norm: 'IEC 61869-2 / ABNT NBR 6856',
                 terminals: 'Primário: P1 - P2 | Secundário: S1 - S2 (ou k - l)',
                 function: 'Reduzir correntes elétricas elevadas de um circuito primário para valores padronizados e seguros (geralmente 5A ou 1A) no secundário, permitindo a medição por amperímetros, multimedidores e relés de proteção com isolação galvânica.',
@@ -1086,7 +1091,7 @@
                 shortName: 'Motor Trifásico',
                 tag: '-M1',
                 designation: 'Letra Código: M',
-                category: 'Máquinas e Potência',
+                category: 'Potência',
                 norm: 'IEC 60034-1 / ABNT NBR 17094',
                 terminals: '6 Pontas: U1-U2, V1-V2, W1-W2 | 12 Pontas: U1..W4 | PE (Carcaça)',
                 function: 'Converter energia elétrica trifásica em energia mecânica rotativa no eixo com alto rendimento, robustez e baixo custo de manutenção.',
@@ -1244,7 +1249,7 @@
                 shortName: 'Botoeira',
                 tag: '-S1 / -S0',
                 designation: 'Letra Código: S / B',
-                category: 'Sinalização e Botoeiras',
+                category: 'Comando',
                 norm: 'IEC 60947-5-1',
                 terminals: 'Contato NA: 3 - 4 (ou 13 - 14) | Contato NF: 1 - 2 (ou 21 - 22)',
                 function: 'Permitir a intervenção manual do operador no circuito de comando para iniciar, parar, resetar ou interromper em emergência uma máquina ou processo.',
@@ -1320,7 +1325,7 @@
                 shortName: 'Seccionadora',
                 tag: '-QS1',
                 designation: 'Letra Código: Q / QS',
-                category: 'Manobra e Comando',
+                category: 'Comando',
                 norm: 'IEC 60947-3',
                 terminals: '1/L1 - 2/T1 | 3/L2 - 4/T2 | 5/L3 - 6/T3',
                 function: 'Garantir o isolamento elétrico visível e seguro de um painel, máquina ou ramal da fonte de alimentação para realização de manutenção, além de permitir manobras manuais de abertura/fechamento.',
@@ -1396,7 +1401,7 @@
                 shortName: 'Capacitor Potência',
                 tag: '-C1',
                 designation: 'Letra Código: C',
-                category: 'Máquinas e Potência',
+                category: 'Potência',
                 norm: 'IEC 60831-1 / ABNT NBR IEC 60831',
                 terminals: 'Trifásico: L1, L2, L3 (Ligação Interna em Δ)',
                 function: 'Fornecer energia reativa capacitiva (kVAr) localmente para compensar a energia reativa indutiva absorvida por motores e transformadores, elevando o Fator de Potência (cos φ) acima de 0,92 e evitando multas na fatura de energia.',
@@ -1478,7 +1483,7 @@
                 shortName: 'Inversor Frequência',
                 tag: '-U1',
                 designation: 'Letra Código: U / A',
-                category: 'Máquinas e Potência',
+                category: 'Potência',
                 norm: 'IEC 61800-5-1',
                 terminals: 'Entrada: L1, L2, L3 | Saída Motor: U, V, W | Controle: DI1..DIx, AI1, 0-10V',
                 function: 'Controlar de forma contínua e precisa a velocidade, o torque e o sentido de giro de motores de indução trifásicos, além de proporcionar partida e parada suaves com economia de energia.',
@@ -1564,7 +1569,7 @@
                 shortName: 'Transformador',
                 tag: '-T1',
                 designation: 'Letra Código: T',
-                category: 'Medição e Transformação',
+                category: 'Potência',
                 norm: 'IEC 61558 / ABNT NBR 5356',
                 terminals: 'Primário (AT): H1 - H2 (ou 0 - 220V - 380V) | Secundário (BT): X1 - X2 (24V)',
                 function: 'Adequar os níveis de tensão alternada entre circuitos (elevar ou rebaixar) e prover isolamento galvânico seguro entre a rede de força e o circuito de comando.',
@@ -1636,7 +1641,7 @@
                 shortName: 'Sinaleiro LED',
                 tag: '-H1',
                 designation: 'Letra Código: H / P',
-                category: 'Sinalização e Botoeiras',
+                category: 'Comando',
                 norm: 'IEC 60947-5-1',
                 terminals: 'Alimentação: X1 - X2',
                 function: 'Fornecer indicação visual imediata ao operador sobre o estado operacional de uma máquina ou painel (ligado, desligado, falha térmica, presença de tensão nas fases).',
@@ -1691,6 +1696,159 @@
                         <text x="302" y="143" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Sobrecarga</text>
                     </svg>
                 `
+            },
+            {
+                id: 'rele_falta_fase',
+                name: 'Relé Supervisor de Falta e Sequência de Fase',
+                shortName: 'Relé Falta de Fase',
+                tag: '-KF1',
+                designation: 'Letra Código: K / KF',
+                category: 'Proteção',
+                norm: 'IEC 60255 / IEC 60947-5-1',
+                terminals: 'Monitoramento: L1, L2, L3 (e N) | Saída Relé SPDT: 11 (Comum), 12 (NF), 14 (NA)',
+                function: 'Monitorar continuamente a rede trifásica contra perda de uma ou mais fases, inversão na sequência de fases (R-S-T), assimetria angular/modular e subtensão/sobretensão, interrompendo o comando para proteger motores e compressores.',
+                principle: 'Um circuito eletrônico comparador amostra permanentemente os sinais senoidais das três fases (L1, L2, L3) através de divisores resistivos de alta impedância. Enquanto as tensões estiverem dentro da janela configurada e na sequência correta (120°), a bobina do micro-relé interno permanece energizada (fechando o contato 11-14). Diante de qualquer anomalia, após o tempo de retardo ajustado, o relé desenergiza, abrindo 11-14 e desligando o contator principal.',
+                specs: [
+                    { label: 'Tensão Monitorada', value: '220V, 380V ou 440VCA (50/60Hz)' },
+                    { label: 'Funções de Supervisão', value: 'Falta de Fase, Sequência de Fase e Assimetria' },
+                    { label: 'Contato de Saída', value: '1 Reversível (SPDT: 11-12-14) - 5A / 250VCA' }
+                ],
+                applications: 'Quadros de bombas de recalque, chillers, compressores de refrigeração, elevadores e máquinas onde a inversão do sentido de giro causaria danos mecânicos.',
+                safety: 'Nunca faça "jumper" entre os bornes 11 e 14 para burlar o desarme do relé; a ausência de uma fase faz o motor trifásico operar em monofásico, elevando a corrente nas fases remanescentes até a queima do estator.',
+                svgSymbol: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- Entradas de Monitoramento L1, L2, L3 -->
+                        <line x1="90" y1="20" x2="90" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="140" y1="20" x2="140" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="190" y1="20" x2="190" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="73" y="34" class="svg-fill-text font-mono text-xs">L1</text>
+                        <text x="123" y="34" class="svg-fill-text font-mono text-xs">L2</text>
+                        <text x="196" y="34" class="svg-fill-text font-mono text-xs">L3</text>
+
+                        <!-- Bloco Supervisor IEC -->
+                        <rect x="70" y="55" width="140" height="85" rx="4" class="svg-fill-bg svg-stroke" stroke-width="2.5"/>
+                        <text x="140" y="88" text-anchor="middle" class="svg-fill-text font-mono text-base font-bold">U&lt; / 3~</text>
+                        <text x="140" y="112" text-anchor="middle" class="svg-fill-text font-mono text-xs">SEQ / FALTA</text>
+                        <text x="140" y="130" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">-KF1</text>
+
+                        <!-- Acoplamento mecânico ao contato reversível -->
+                        <line x1="210" y1="98" x2="292" y2="98" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+                        <!-- Contato Reversível 11-12-14 -->
+                        <line x1="295" y1="165" x2="295" y2="125" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="295" y1="125" x2="278" y2="75" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        
+                        <!-- Bornes 12 (NF) e 14 (NA) -->
+                        <line x1="275" y1="30" x2="275" y2="75" class="svg-stroke" stroke-width="2"/>
+                        <line x1="268" y1="75" x2="282" y2="75" class="svg-stroke" stroke-width="2"/>
+                        
+                        <line x1="325" y1="30" x2="325" y2="75" class="svg-stroke-highlight" stroke-width="2"/>
+                        
+                        <text x="255" y="45" class="svg-fill-text font-mono text-xs">12</text>
+                        <text x="332" y="45" class="svg-fill-text font-mono text-xs">14</text>
+                        <text x="303" y="162" class="svg-fill-text font-mono text-xs">11</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">INTEGRAÇÃO NO COMANDO ELÉTRICO</text>
+                        
+                        <!-- Bloco Relé Falta de Fase -->
+                        <rect x="35" y="40" width="145" height="125" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="107" y="62" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">RELÉ -KF1</text>
+                        <text x="107" y="78" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Topo: L1 - L2 - L3</text>
+                        
+                        <line x1="50" y1="90" x2="165" y2="90" class="svg-stroke-secondary" stroke-width="1"/>
+                        <text x="107" y="108" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">LED Verde: Rede OK</text>
+                        <text x="107" y="123" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">Base: 11 - 12 - 14</text>
+
+                        <!-- Ligação em série com comando -->
+                        <polyline points="180,115 245,115 245,65" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="212" y="108" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">11 → 14</text>
+
+                        <rect x="205" y="35" width="145" height="30" rx="5" fill="none" class="svg-stroke" stroke-width="1.5"/>
+                        <text x="277" y="54" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">Alimentação Botoeiras</text>
+
+                        <rect x="205" y="135" width="145" height="35" rx="5" fill="none" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="3,3"/>
+                        <text x="277" y="150" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Se faltar fase, 11-14</text>
+                        <text x="277" y="162" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">abre e derruba o selo!</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'fonte_chaveada',
+                name: 'Fonte de Alimentação Chaveada (24VCC)',
+                shortName: 'Fonte Chaveada',
+                tag: '-G1',
+                designation: 'Letra Código: G / T',
+                category: 'Potência',
+                norm: 'IEC 62368-1 / IEC 61204-3',
+                terminals: 'Entrada CA: L, N, PE (100-240VCA) | Saída CC: +V, -V (24VCC)',
+                function: 'Converter tensão alternada da rede elétrica (127V/220VCA) em tensão contínua estabilizada e regulada (geralmente 24VCC) para alimentar CLPs, sensores industriais, IHMs, válvulas solenoides e relés de interface.',
+                principle: 'Retifica a tensão alternada de entrada em corrente contínua de alta tensão, chaveia essa tensão em alta frequência (dezenas de kHz) através de um transistor MOSFET de potência e a aplica a um transformador de ferrite compacto (isolação galvânica). No secundário, diodos rápidos Schottky e capacitores filtram a onda, enquanto um circuito de realimentação óptica (optoacoplador) ajusta o ciclo de trabalho (PWM) para manter a saída rigorosamente estável em 24,0VCC.',
+                specs: [
+                    { label: 'Tensão de Entrada (Full Range)', value: '100 a 240 VCA (50/60 Hz)' },
+                    { label: 'Tensão / Corrente de Saída', value: '24 VCC (±10% ajuste) | 1,25A, 2,5A, 5A, 10A, 20A' },
+                    { label: 'Proteções Integradas', value: 'Curto-circuito, Sobrecarga, Sobretensão e Térmica' }
+                ],
+                applications: 'Painéis de automação industrial com CLP, alimentação de sensores indutivos/capacitivos, relés acopladores e circuitos de comando em extra-baixa tensão (SELV).',
+                safety: 'Mantenha espaçamento mínimo acima e abaixo da fonte no trilho DIN para convecção térmica. Aterre sempre o borne PE da fonte para garantir o funcionamento do filtro EMC interno.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Entrada L e N -->
+                        <line x1="145" y1="20" x2="145" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="215" y1="20" x2="215" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="128" y="36" class="svg-fill-text font-mono text-xs">L</text>
+                        <text x="222" y="36" class="svg-fill-text font-mono text-xs">N</text>
+
+                        <!-- Bloco Conversor AC / DC (IEC) -->
+                        <rect x="115" y="55" width="130" height="90" rx="4" class="svg-fill-bg svg-stroke" stroke-width="2.5"/>
+                        <line x1="115" y1="145" x2="245" y2="55" class="svg-stroke-secondary" stroke-width="1.5"/>
+
+                        <!-- Senoide Entrada (Superior Esquerdo) -->
+                        <path d="M 132 82 Q 142 68, 152 82 T 172 82" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+
+                        <!-- Linha Contínua Saída (Inferior Direito) -->
+                        <line x1="185" y1="116" x2="228" y2="116" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="185" y1="124" x2="228" y2="124" class="svg-stroke-highlight" stroke-width="2" stroke-dasharray="5,4"/>
+
+                        <!-- Saída +24V e 0V -->
+                        <line x1="145" y1="145" x2="145" y2="180" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="215" y1="145" x2="215" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="122" y="172" class="svg-fill-text font-mono text-xs font-bold">+24V</text>
+                        <text x="222" y="172" class="svg-fill-text font-mono text-xs">0V (-V)</text>
+                        <text x="260" y="104" class="svg-fill-text font-mono text-xs font-bold">-G1</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">LIGAÇÃO FONTE CHAVEADA TRILHO DIN</text>
+                        
+                        <!-- Corpo da Fonte -->
+                        <rect x="95" y="35" width="190" height="125" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        
+                        <!-- Bornes Superiores (Saída DC) -->
+                        <text x="190" y="53" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">SAÍDA REGULADA (24VCC)</text>
+                        <circle cx="145" cy="68" r="4" class="svg-fill-accent"/>
+                        <circle cx="235" cy="68" r="4" class="svg-fill-accent"/>
+                        <text x="145" y="83" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">+V (+24V)</text>
+                        <text x="235" y="83" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">-V (0VCC)</text>
+
+                        <!-- Trimpot e LED -->
+                        <circle cx="190" cy="98" r="6" fill="none" class="svg-stroke-highlight" stroke-width="1.5"/>
+                        <text x="190" y="114" text-anchor="middle" class="svg-fill-text font-mono text-[8px]">V-ADJ / DC OK</text>
+
+                        <!-- Bornes Inferiores (Entrada AC) -->
+                        <circle cx="130" cy="135" r="4" class="svg-fill-accent"/>
+                        <circle cx="190" cy="135" r="4" class="svg-fill-accent"/>
+                        <circle cx="250" cy="135" r="4" class="svg-fill-accent"/>
+                        <text x="130" y="150" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">L (Fase)</text>
+                        <text x="190" y="150" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">N (Neutro)</text>
+                        <text x="250" y="150" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">PE (Terra)</text>
+
+                        <text x="190" y="182" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Alimentação Universal: 100 - 240 VCA</text>
+                    </svg>
+                `
             }
         ];
 
@@ -1700,6 +1858,7 @@
         let components = [];
         let selectedComponentId = 'dtm';
         let diagramMode = 'symbol'; // 'symbol' ou 'wiring'
+        let currentZoom = 1.0;
         const STORAGE_KEY = 'eletrocad_custom_components_v1';
 
         // =========================================================================
@@ -1777,7 +1936,7 @@
             container.innerHTML = '';
             container.appendChild(label);
 
-            const quickIds = ['dtm', 'contator', 'rele_termico', 'idr', 'dps', 'tc', 'motor_trifasico', 'inversor_freq'];
+            const quickIds = ['dtm', 'contator', 'rele_termico', 'rele_falta_fase', 'idr', 'dps', 'tc', 'motor_trifasico', 'inversor_freq', 'fonte_chaveada'];
             quickIds.forEach(id => {
                 const comp = components.find(c => c.id === id);
                 if (!comp) return;
@@ -1954,6 +2113,28 @@
             renderDiagramSVG();
         }
 
+        // Controles de Zoom da Prancheta Vetorial
+        function adjustZoom(delta) {
+            currentZoom = Math.min(2.0, Math.max(0.6, +(currentZoom + delta).toFixed(2)));
+            applyZoom();
+        }
+
+        function resetZoom() {
+            currentZoom = 1.0;
+            applyZoom();
+        }
+
+        function applyZoom() {
+            const container = document.getElementById('svgContainer');
+            const label = document.getElementById('zoomLevelLabel');
+            if (container) {
+                container.style.transform = `scale(${currentZoom})`;
+            }
+            if (label) {
+                label.textContent = `${Math.round(currentZoom * 100)}%`;
+            }
+        }
+
         function renderDiagramSVG() {
             const comp = components.find(c => c.id === selectedComponentId);
             if (!comp) return;
@@ -1963,6 +2144,8 @@
             } else {
                 container.innerHTML = comp.svgWiring || comp.svgSymbol;
             }
+            applyZoom();
+        }
         }
 
         // =========================================================================
