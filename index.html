@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EletroCAD | Catálogo Técnico & Simbologia Elétrica (IEC / ABNT)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter e JetBrains Mono (Estética Engenharia/CAD) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para ícones de UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuração Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cad: {
+                            dark: '#0b1120',
+                            panel: '#111827',
+                            border: '#1e293b',
+                            accent: '#38bdf8',
+                            gridDark: '#1e293b',
+                            light: '#f8fafc',
+                            gridLight: '#e2e8f0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Padrão de Grid Técnico (Prancheta CAD / Blueprint) */
+        .cad-grid-bg {
+            background-size: 24px 24px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+        
+        .dark .cad-grid-bg {
+            background-size: 24px 24px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+        }
+
+        /* Sub-grid mais fino para a área do desenho SVG */
+        .blueprint-canvas {
+            background-color: #091326;
+            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(to right, rgba(56, 189, 248, 0.18) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.18) 1px, transparent 1px);
+        }
+
+        html:not(.dark) .blueprint-canvas {
+            background-color: #f1f5f9;
+            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+                linear-gradient(to right, rgba(15, 23, 42, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.14) 1px, transparent 1px);
+        }
+
+        /* Estilização dos traços técnicos SVG adaptáveis ao tema */
+        .svg-stroke {
+            stroke: #38bdf8;
+            transition: stroke 0.2s ease;
+        }
+        .svg-stroke-secondary {
+            stroke: #94a3b8;
+        }
+        .svg-stroke-highlight {
+            stroke: #f59e0b;
+        }
+        .svg-fill-text {
+            fill: #e2e8f0;
+        }
+        .svg-fill-accent {
+            fill: #38bdf8;
+        }
+        .svg-fill-bg {
+            fill: #091326;
+        }
+
+        html:not(.dark) .svg-stroke {
+            stroke: #0284c7;
+        }
+        html:not(.dark) .svg-stroke-secondary {
+            stroke: #475569;
+        }
+        html:not(.dark) .svg-stroke-highlight {
+            stroke: #d97706;
+        }
+        html:not(.dark) .svg-fill-text {
+            fill: #0f172a;
+        }
+        html:not(.dark) .svg-fill-accent {
+            fill: #0284c7;
+        }
+        html:not(.dark) .svg-fill-bg {
+            fill: #f1f5f9;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-cad-dark dark:text-slate-100 cad-grid-bg min-h-screen flex flex-col transition-colors duration-200 selection:bg-sky-500 selection:text-white">
+
+    <!-- Cabeçalho Técnico Superior -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-cad-panel/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo & Título -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-sky-600 dark:bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-white dark:text-sky-400 shadow-inner">
+                    <i class="fa-solid fa-bolt-lightning text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-bold text-lg tracking-tight leading-none">Eletro<span class="text-sky-600 dark:text-sky-400">CAD</span></h1>
+                        <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700">IEC 60617 / NBR 5444</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Catálogo Técnico de Componentes e Diagramas Elétricos</p>
+                </div>
+            </div>
+
+            <!-- Ações Globais -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openAddModal()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden md:inline">Nova Peça</span>
+                </button>
+
+                <button onclick="exportDatabaseJSON()" title="Exportar banco de dados JSON para GitHub" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all cursor-pointer">
+                    <i class="fa-brands fa-github"></i>
+                    <span class="hidden lg:inline">Exportar JSON</span>
+                </button>
+
+                <button id="themeToggle" onclick="toggleTheme()" title="Alternar Tema Escuro / Claro" class="w-9 h-9 rounded-lg flex items-center justify-center bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 border border-slate-300 dark:border-slate-700 transition-all cursor-pointer">
+                    <i id="themeIcon" class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Busca Inteligente e Tags Rápidas -->
+    <section class="bg-white/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+            <div class="relative max-w-3xl mx-auto">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 dark:text-sky-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Digite o nome da peça, sigla ou função (ex: Disjuntor, Contator, K1, Relé Térmico, IDR, Motor...)" 
+                    class="w-full pl-11 pr-24 py-3.5 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-300 dark:border-slate-700 focus:border-sky-500 dark:focus:border-sky-400 focus:outline-none text-sm sm:text-base shadow-sm transition-all font-medium placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                >
+                <div class="absolute inset-y-0 right-2 flex items-center gap-1">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden px-2 py-1 text-xs font-mono text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white cursor-pointer">
+                        LIMPAR
+                    </button>
+                    <span class="hidden sm:inline-block px-2 py-1 text-[11px] font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                        <span id="resultCount">12</span> itens
+                    </span>
+                </div>
+            </div>
+
+            <!-- Chips / Tags de Acesso Rápido -->
+            <div class="max-w-5xl mx-auto flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="quickChipsContainer">
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Acesso rápido:</span>
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal: Sidebar de Componentes + Prancheta Técnica -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Coluna Esquerda: Lista Filtrada de Componentes (4 colunas em desktop) -->
+            <aside class="lg:col-span-4 bg-white dark:bg-cad-panel rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col max-h-[420px] lg:max-h-[calc(100vh-230px)]">
+                <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-sky-600 dark:text-sky-400 text-sm"></i>
+                        <h2 class="font-semibold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Componentes Catalogados</h2>
+                    </div>
+                    <select id="categoryFilter" onchange="filterComponents()" class="text-xs font-mono bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md px-2 py-1 text-slate-700 dark:text-slate-300 focus:outline-none">
+                        <option value="ALL">Todas Categorias</option>
+                        <option value="Proteção">Proteção</option>
+                        <option value="Manobra e Comando">Manobra e Comando</option>
+                        <option value="Medição e Transformação">Medição / Trafo</option>
+                        <option value="Máquinas e Potência">Máquinas / Potência</option>
+                        <option value="Sinalização e Botoeiras">Sinalização / Botoeiras</option>
+                    </select>
+                </div>
+
+                <!-- Lista de Itens -->
+                <div id="componentsList" class="divide-y divide-slate-100 dark:divide-slate-800/80 overflow-y-auto flex-1">
+                    <!-- Renderizado dinamicamente -->
+                </div>
+            </aside>
+
+            <!-- Coluna Direita: Painel de Visualização Técnica / Prancheta CAD (8 colunas em desktop) -->
+            <section id="detailPanel" class="lg:col-span-8 space-y-6">
+                <!-- Cabeçalho do Componente Selecionado -->
+                <div class="bg-white dark:bg-cad-panel rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span id="compTag" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30">
+                                    -Q1
+                                </span>
+                                <span id="compCategory" class="text-xs font-medium px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                    Proteção
+                                </span>
+                                <span id="compNorm" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                                    IEC 60898 / NBR NM 60898
+                                </span>
+                            </div>
+                            <h2 id="compName" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                                Disjuntor Termomagnético (DTM)
+                            </h2>
+                        </div>
+
+                        <!-- Botão Copiar Resumo Técnico -->
+                        <div class="flex items-center gap-2 self-start sm:self-center">
+                            <button onclick="copyTechnicalSpec()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-colors cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copiar Ficha</span>
+                            </button>
+                            <button id="deleteCustomBtn" onclick="deleteCurrentCustomComponent()" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 transition-colors cursor-pointer" title="Excluir peça personalizada">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Área do Desenho Técnico / Blueprint SVG -->
+                    <div class="p-4 sm:p-6 bg-slate-50/50 dark:bg-slate-950/40">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                    Prancheta CAD • Representação Vetorial
+                                </span>
+                            </div>
+
+                            <!-- Seletor de Modo de Visualização SVG -->
+                            <div class="inline-flex rounded-lg p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                                <button id="btnViewSymbol" onclick="setDiagramMode('symbol')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer bg-white dark:bg-sky-600 text-slate-900 dark:text-white shadow-sm">
+                                    <i class="fa-solid fa-drafting-compass mr-1.5"></i>Simbologia IEC/ABNT
+                                </button>
+                                <button id="btnViewWiring" onclick="setDiagramMode('wiring')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                                    <i class="fa-solid fa-diagram-project mr-1.5"></i>Diagrama Esquemático
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Container do Canvas SVG com Carimbo Técnico -->
+                        <div class="relative rounded-xl border-2 border-slate-300 dark:border-slate-700/80 blueprint-canvas overflow-hidden shadow-inner">
+                            <!-- Coordenadas / Régua Superior Decorativa -->
+                            <div class="flex justify-between px-3 py-1 border-b border-slate-300/60 dark:border-sky-500/20 text-[10px] font-mono text-slate-500 dark:text-sky-400/70 select-none">
+                                <span>ESCALA: 1:1 (VETOR)</span>
+                                <span id="diagramModeLabel">MODO: SIMBOLOGIA NORMATIZADA</span>
+                                <span>UNID: MM / IEC</span>
+                            </div>
+
+                            <!-- SVG Renderizado Dinamicamente -->
+                            <div id="svgContainer" class="w-full h-64 sm:h-72 flex items-center justify-center p-4">
+                                <!-- SVG injetado via JS -->
+                            </div>
+
+                            <!-- Legenda de Terminais / Bornes no Rodapé do Desenho -->
+                            <div class="px-4 py-2.5 bg-white/80 dark:bg-slate-900/90 border-t border-slate-300/60 dark:border-sky-500/20 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                                <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                                    <span class="text-sky-600 dark:text-sky-400 font-bold">BORNES:</span>
+                                    <span id="compTerminals">1/L1 - 2/T1 | 3/L2 - 4/T2 | 5/L3 - 6/T3</span>
+                                </div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400" id="compDesignation">
+                                    Letra Código: Q / F
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Informações Técnicas: Função + Princípio de Funcionamento -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Descrição da Função -->
+                    <div class="bg-white dark:bg-cad-panel rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white">Função no Sistema Elétrico</h3>
+                        </div>
+                        <p id="compFunction" class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            Carregando descrição da função...
+                        </p>
+                    </div>
+
+                    <!-- Princípio de Funcionamento -->
+                    <div class="bg-white dark:bg-cad-panel rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white">Princípio de Funcionamento</h3>
+                        </div>
+                        <p id="compPrinciple" class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            Carregando princípio de funcionamento...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Especificações Típicas, Aplicações e Segurança -->
+                <div class="bg-white dark:bg-cad-panel rounded-xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+                    <div class="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">Especificações Técnicas, Aplicações e Manutenção</h3>
+                    </div>
+
+                    <!-- Tabela/Cards de Parâmetros Técnicos -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="compSpecsGrid">
+                        <!-- Preenchido via JS -->
+                    </div>
+
+                    <!-- Aplicações e Dica de Segurança / NR-10 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                        <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
+                            <h4 class="text-xs font-mono font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5">
+                                <i class="fa-solid fa-industry text-sky-500 mr-1.5"></i>Aplicações Típicas
+                            </h4>
+                            <p id="compApplications" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+                        </div>
+
+                        <div class="p-3.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-500/20">
+                            <h4 class="text-xs font-mono font-bold uppercase text-amber-800 dark:text-amber-400 mb-1.5">
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Inspeção & Segurança (NR-10)
+                            </h4>
+                            <p id="compSafety" class="text-xs sm:text-sm text-amber-900/80 dark:text-amber-200/80 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cad-panel/70 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <p class="font-mono">EletroCAD v1.0 • Repositório Estático para GitHub Pages</p>
+            <p>Simbologia baseada nas normas <span class="font-semibold text-slate-700 dark:text-slate-300">ABNT NBR 5444</span> e <span class="font-semibold text-slate-700 dark:text-slate-300">IEC 60617</span></p>
+        </div>
+    </footer>
+
+    <!-- Modal: Adicionar Nova Peça (LocalStorage) -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-cad-panel border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-8">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-pen-ruler text-sky-500"></i>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Cadastrar Novo Componente Elétrico</h3>
+                </div>
+                <button onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="addComponentForm" onsubmit="handleAddComponent(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Nome da Peça *</label>
+                        <input type="text" id="newName" required placeholder="Ex: Relé Falta de Fase" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">TAG / Sigla *</label>
+                        <input type="text" id="newTag" required placeholder="Ex: -KF1" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:border-sky-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Categoria *</label>
+                        <select id="newCategory" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none">
+                            <option value="Proteção">Proteção</option>
+                            <option value="Manobra e Comando">Manobra e Comando</option>
+                            <option value="Medição e Transformação">Medição e Transformação</option>
+                            <option value="Máquinas e Potência">Máquinas e Potência</option>
+                            <option value="Sinalização e Botoeiras">Sinalização e Botoeiras</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Norma Aplicável</label>
+                        <input type="text" id="newNorm" placeholder="Ex: IEC 60255" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Bornes / Terminais</label>
+                        <input type="text" id="newTerminals" placeholder="Ex: L1-L2-L3 / 11-12-14" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:border-sky-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Descrição da Função *</label>
+                    <textarea id="newFunction" required rows="2" placeholder="Explique para que serve este componente no painel ou instalação..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Princípio de Funcionamento *</label>
+                    <textarea id="newPrinciple" required rows="2" placeholder="Detalhe como o componente opera internamente..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Aplicações Típicas</label>
+                        <input type="text" id="newApplications" placeholder="Ex: Quadros de comando de bombas e compressores" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Segurança / Manutenção</label>
+                        <input type="text" id="newSafety" placeholder="Ex: Verificar aperto dos bornes e LED de status" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <label class="block text-xs font-mono uppercase text-sky-600 dark:text-sky-400 font-bold">Desenho Técnico / Simbologia Base</label>
+                    <select id="newBaseSymbol" onchange="toggleCustomSvgInput()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none">
+                        <option value="breaker">Simbologia Base: Chave / Proteção (Disjuntor)</option>
+                        <option value="contactor">Simbologia Base: Bobina e Contatos (Relé / Contator)</option>
+                        <option value="transformer">Simbologia Base: Enrolamento / Indutor (Transformador)</option>
+                        <option value="motor">Simbologia Base: Máquina Rotativa (Motor / Gerador)</option>
+                        <option value="custom_svg">Colar Código SVG Personalizado</option>
+                    </select>
+
+                    <div id="customSvgWrapper" class="hidden">
+                        <textarea id="newCustomSvg" rows="3" placeholder='<svg viewBox="0 0 300 180">...</svg>' class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono focus:outline-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-lg text-sm font-medium bg-sky-600 hover:bg-sky-700 text-white shadow-sm cursor-pointer">
+                        Salvar no Navegador
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificação Toast Flutuante (Substitui alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 shadow-xl text-sm">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMessage">Operação concluída!</span>
+        </div>
+    </div>
+
+    <!-- Lógica da Aplicação e Banco de Dados Vetorial -->
+    <script>
+        // =========================================================================
+        // BANCO DE DADOS INICIAL DE COMPONENTES ELÉTRICOS (IEC 60617 / NBR 5444)
+        // =========================================================================
+        const DEFAULT_COMPONENTS = [
+            {
+                id: 'dtm',
+                name: 'Disjuntor Termomagnético (DTM)',
+                shortName: 'Disjuntor',
+                tag: '-Q1',
+                designation: 'Letra Código: Q / F',
+                category: 'Proteção',
+                norm: 'ABNT NBR NM 60898 / IEC 60947-2',
+                terminals: '1/L1 - 2/T1 | 3/L2 - 4/T2 | 5/L3 - 6/T3',
+                function: 'Proteger os condutores e os equipamentos de um circuito elétrico contra sobrecargas prolongadas e curtos-circuitos, além de permitir a manobra manual (seccionamento sob carga) do circuito.',
+                principle: 'Combina dois mecanismos independentes de disparo: 1) Disparador Térmico: uma lâmina bimetálica que se curva pelo efeito Joule quando a corrente excede o valor nominal por determinado tempo (curvas B, C ou D), desarmando o mecanismo; 2) Disparador Magnético: uma bobina solenoide que gera um forte campo magnético instantâneo diante de picos elevados de corrente (curto-circuito), atraindo um êmbolo que abre os contatos em milissegundos com extinção de arco na câmara de centelhas.',
+                specs: [
+                    { label: 'Corrente Nominal (In)', value: '2A a 125A (DIN) / até 1600A (Caixa Moldada)' },
+                    { label: 'Curvas de Disparo', value: 'Curva B (3-5xIn), C (5-10xIn), D (10-20xIn)' },
+                    { label: 'Capacidade de Interrupção', value: '3kA, 4.5kA, 6kA, 10kA até 50kA' }
+                ],
+                applications: 'Quadros de distribuição residenciais (QDC), comerciais e painéis industriais para proteção de cabos, tomadas, iluminação e alimentação de comandos.',
+                safety: 'Antes de rearmar um disjuntor desarmado por curto-circuito, investigue a causa da falha. Verifique periodicamente o torque dos parafusos dos bornes para evitar aquecimento por mau contato.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Linhas trifásicas superiores -->
+                        <line x1="90" y1="20" x2="90" y2="65" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="20" x2="180" y2="65" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="270" y1="20" x2="270" y2="65" class="svg-stroke" stroke-width="2.5"/>
+                        
+                        <!-- Bornes superiores -->
+                        <text x="72" y="32" class="svg-fill-text font-mono text-xs">1/L1</text>
+                        <text x="162" y="32" class="svg-fill-text font-mono text-xs">3/L2</text>
+                        <text x="252" y="32" class="svg-fill-text font-mono text-xs">5/L3</text>
+
+                        <!-- Símbolo X de seccionamento sob carga (Disjuntor IEC) -->
+                        <line x1="84" y1="59" x2="96" y2="71" class="svg-stroke" stroke-width="2"/>
+                        <line x1="96" y1="59" x2="84" y2="71" class="svg-stroke" stroke-width="2"/>
+                        
+                        <line x1="174" y1="59" x2="186" y2="71" class="svg-stroke" stroke-width="2"/>
+                        <line x1="186" y1="59" x2="174" y2="71" class="svg-stroke" stroke-width="2"/>
+                        
+                        <line x1="264" y1="59" x2="276" y2="71" class="svg-stroke" stroke-width="2"/>
+                        <line x1="276" y1="59" x2="264" y2="71" class="svg-stroke" stroke-width="2"/>
+
+                        <!-- Contatos móveis inclinados -->
+                        <line x1="90" y1="115" x2="68" y2="68" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="115" x2="158" y2="68" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="270" y1="115" x2="248" y2="68" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Linha tracejada de acoplamento mecânico -->
+                        <line x1="45" y1="92" x2="258" y2="92" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="5,4"/>
+                        <!-- Manopla -->
+                        <polyline points="45,82 32,82 32,102 45,102" fill="none" class="svg-stroke" stroke-width="2"/>
+
+                        <!-- Disparador Térmico (Retângulo aberto) e Magnético (Semicírculo) em cada fase -->
+                        <!-- Fase 1 -->
+                        <line x1="90" y1="115" x2="90" y2="128" class="svg-stroke" stroke-width="2.5"/>
+                        <polyline points="90,128 80,128 80,142 90,142" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="90" y1="142" x2="90" y2="150" class="svg-stroke" stroke-width="2.5"/>
+                        <path d="M 90 150 A 8 8 0 0 0 90 166" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="90" y1="166" x2="90" y2="185" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Fase 2 -->
+                        <line x1="180" y1="115" x2="180" y2="128" class="svg-stroke" stroke-width="2.5"/>
+                        <polyline points="180,128 170,128 170,142 180,142" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="180" y1="142" x2="180" y2="150" class="svg-stroke" stroke-width="2.5"/>
+                        <path d="M 180 150 A 8 8 0 0 0 180 166" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="180" y1="166" x2="180" y2="185" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Fase 3 -->
+                        <line x1="270" y1="115" x2="270" y2="128" class="svg-stroke" stroke-width="2.5"/>
+                        <polyline points="270,128 260,128 260,142 270,142" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="270" y1="142" x2="270" y2="150" class="svg-stroke" stroke-width="2.5"/>
+                        <path d="M 270 150 A 8 8 0 0 0 270 166" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="270" y1="166" x2="270" y2="185" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Bornes inferiores -->
+                        <text x="72" y="182" class="svg-fill-text font-mono text-xs">2/T1</text>
+                        <text x="162" y="182" class="svg-fill-text font-mono text-xs">4/T2</text>
+                        <text x="252" y="182" class="svg-fill-text font-mono text-xs">6/T3</text>
+                        
+                        <!-- Legenda interna -->
+                        <text x="292" y="138" class="svg-fill-text font-mono text-[10px]">I&gt; Térmico</text>
+                        <text x="292" y="162" class="svg-fill-text font-mono text-[10px]">I&gt;&gt; Magn.</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- Barramento de Entrada R, S, T -->
+                        <line x1="30" y1="25" x2="350" y2="25" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="30" y1="38" x2="350" y2="38" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="30" y1="51" x2="350" y2="51" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="35" y="21" class="svg-fill-text font-mono text-[10px]">L1 (R)</text>
+                        <text x="35" y="35" class="svg-fill-text font-mono text-[10px]">L2 (S)</text>
+                        <text x="35" y="48" class="svg-fill-text font-mono text-[10px]">L3 (T)</text>
+
+                        <!-- Derivações para o Disjuntor -->
+                        <circle cx="130" cy="25" r="3" class="svg-fill-accent"/>
+                        <line x1="130" y1="25" x2="130" y2="75" class="svg-stroke" stroke-width="2"/>
+                        
+                        <circle cx="190" cy="38" r="3" class="svg-fill-accent"/>
+                        <line x1="190" y1="38" x2="190" y2="75" class="svg-stroke" stroke-width="2"/>
+                        
+                        <circle cx="250" cy="51" r="3" class="svg-fill-accent"/>
+                        <line x1="250" y1="51" x2="250" y2="75" class="svg-stroke" stroke-width="2"/>
+
+                        <!-- Corpo do Disjuntor Tripolar -->
+                        <rect x="105" y="75" width="170" height="65" rx="6" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="190" y="96" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">DISJUNTOR -Q1</text>
+                        <rect x="135" y="105" width="110" height="18" rx="3" fill="none" class="svg-stroke-highlight" stroke-width="1.5"/>
+                        <text x="190" y="117" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">ON / I  |  OFF / O</text>
+
+                        <!-- Saída para a Carga -->
+                        <line x1="130" y1="140" x2="130" y2="175" class="svg-stroke" stroke-width="2"/>
+                        <line x1="190" y1="140" x2="190" y2="175" class="svg-stroke" stroke-width="2"/>
+                        <line x1="250" y1="140" x2="250" y2="175" class="svg-stroke" stroke-width="2"/>
+                        <text x="115" y="160" class="svg-fill-text font-mono text-[10px]">2</text>
+                        <text x="175" y="160" class="svg-fill-text font-mono text-[10px]">4</text>
+                        <text x="235" y="160" class="svg-fill-text font-mono text-[10px]">6</text>
+
+                        <!-- Bloco Carga -->
+                        <rect x="105" y="175" width="170" height="20" rx="4" fill="none" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="4,2"/>
+                        <text x="190" y="189" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">CARGA / QUADRO PARCIAL</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'contator',
+                name: 'Contator Eletromagnético de Potência',
+                shortName: 'Contator',
+                tag: '-K1',
+                designation: 'Letra Código: K / KM',
+                category: 'Manobra e Comando',
+                norm: 'IEC 60947-4-1',
+                terminals: 'Bobina: A1-A2 | Potência: 1-2, 3-4, 5-6 | Aux: 13-14 (NA), 21-22 (NF)',
+                function: 'Realizar o chaveamento (liga/desliga) remoto e frequente de cargas elétricas de alta potência (como motores, bancos de capacitores e resistências) a partir de um circuito de comando de baixa corrente.',
+                principle: 'Opera pelo princípio do eletromagnetismo. Quando uma tensão de comando (ex: 24VCC, 110VCA ou 220VCA) é aplicada aos terminais A1 e A2 da bobina, cria-se um campo magnético no núcleo fixo que atrai o núcleo móvel contra a força de uma mola de retorno. Esse movimento fecha mecanicamente os contatos principais de potência (1-2, 3-4, 5-6) e comuta os contatos auxiliares (13-14 NA / 21-22 NF). Ao desenergizar a bobina, a mola retorna o núcleo e abre os contatos.',
+                specs: [
+                    { label: 'Categorias de Emprego', value: 'AC-1 (Resistiva), AC-3 (Motores Gaiola), AC-4' },
+                    { label: 'Tensão da Bobina (A1/A2)', value: '24V, 110V, 220V, 380V (CA ou CC)' },
+                    { label: 'Vida Útil Mecânica', value: '10 a 20 milhões de manobras' }
+                ],
+                applications: 'Partidas diretas, estrela-triângulo e compensadoras de motores trifásicos, acionamento de sistemas de iluminação industrial, aquecimento e intertravamento lógico.',
+                safety: 'Nunca acione manualmente a parte frontal do contator energizado sem analisar o intertravamento do painel. Ruído excessivo ("zumbido") indica sujeira no entreferro do núcleo magnético ou subtensão na bobina.',
+                svgSymbol: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- Bobina A1 / A2 -->
+                        <line x1="55" y1="30" x2="55" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <rect x="35" y="75" width="40" height="50" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="55" y1="125" x2="55" y2="170" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="63" y="45" class="svg-fill-text font-mono text-xs">A1</text>
+                        <text x="63" y="165" class="svg-fill-text font-mono text-xs">A2</text>
+                        <text x="45" y="104" class="svg-fill-text font-mono text-xs font-bold">-K1</text>
+
+                        <!-- Acoplamento mecânico tracejado -->
+                        <line x1="75" y1="100" x2="318" y2="100" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+                        <!-- Contatos de Potência (1-2, 3-4, 5-6) -->
+                        <!-- Polo 1 -->
+                        <line x1="130" y1="30" x2="130" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="130" y1="125" x2="112" y2="78" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="130" y1="125" x2="130" y2="170" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="112" y="45" class="svg-fill-text font-mono text-xs">1</text>
+                        <text x="112" y="165" class="svg-fill-text font-mono text-xs">2</text>
+
+                        <!-- Polo 2 -->
+                        <line x1="190" y1="30" x2="190" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="190" y1="125" x2="172" y2="78" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="190" y1="125" x2="190" y2="170" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="172" y="45" class="svg-fill-text font-mono text-xs">3</text>
+                        <text x="172" y="165" class="svg-fill-text font-mono text-xs">4</text>
+
+                        <!-- Polo 3 -->
+                        <line x1="250" y1="30" x2="250" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="250" y1="125" x2="232" y2="78" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="250" y1="125" x2="250" y2="170" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="232" y="45" class="svg-fill-text font-mono text-xs">5</text>
+                        <text x="232" y="165" class="svg-fill-text font-mono text-xs">6</text>
+
+                        <!-- Contato Auxiliar 13-14 (NA) -->
+                        <line x1="325" y1="30" x2="325" y2="75" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="325" y1="125" x2="309" y2="78" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="325" y1="125" x2="325" y2="170" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="332" y="45" class="svg-fill-text font-mono text-xs">13</text>
+                        <text x="332" y="165" class="svg-fill-text font-mono text-xs">14</text>
+                        <text x="312" y="185" class="svg-fill-text font-mono text-[10px]">AUX NA</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- Circuito de Comando (Selo Simples) -->
+                        <text x="20" y="22" class="svg-fill-text font-mono text-[11px] font-bold">CIRCUITO DE SELO (COMANDO)</text>
+                        
+                        <!-- Linha Fase Comando -->
+                        <line x1="40" y1="35" x2="260" y2="35" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="20" y="39" class="svg-fill-text font-mono text-xs">L1</text>
+
+                        <!-- Botão Desliga B0 (NF) -->
+                        <line x1="90" y1="35" x2="90" y2="55" class="svg-stroke" stroke-width="2"/>
+                        <line x1="90" y1="80" x2="90" y2="100" class="svg-stroke" stroke-width="2"/>
+                        <line x1="80" y1="55" x2="95" y2="55" class="svg-stroke" stroke-width="2"/>
+                        <line x1="90" y1="80" x2="82" y2="53" class="svg-stroke" stroke-width="2"/>
+                        <text x="58" y="72" class="svg-fill-text font-mono text-[10px]">B0 (NF)</text>
+
+                        <!-- Botão Liga B1 (NA) -->
+                        <line x1="90" y1="100" x2="90" y2="115" class="svg-stroke" stroke-width="2"/>
+                        <line x1="90" y1="140" x2="90" y2="155" class="svg-stroke" stroke-width="2"/>
+                        <line x1="90" y1="140" x2="77" y2="116" class="svg-stroke" stroke-width="2"/>
+                        <text x="48" y="132" class="svg-fill-text font-mono text-[10px]">B1 (NA)</text>
+
+                        <!-- Contato de Selo K1 (13-14) em paralelo com B1 -->
+                        <polyline points="90,100 155,100 155,115" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="155" y1="140" x2="142" y2="116" class="svg-stroke-highlight" stroke-width="2"/>
+                        <polyline points="155,140 155,150 90,150" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="163" y="122" class="svg-fill-text font-mono text-[10px]">13</text>
+                        <text x="163" y="142" class="svg-fill-text font-mono text-[10px]">14 (Selo)</text>
+
+                        <!-- Bobina K1 -->
+                        <rect x="72" y="155" width="36" height="24" fill="none" class="svg-stroke" stroke-width="2"/>
+                        <text x="90" y="171" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">K1</text>
+                        <text x="113" y="160" class="svg-fill-text font-mono text-[9px]">A1</text>
+                        <text x="113" y="182" class="svg-fill-text font-mono text-[9px]">A2</text>
+
+                        <!-- Linha Neutro / Retorno -->
+                        <line x1="90" y1="179" x2="90" y2="190" class="svg-stroke" stroke-width="2"/>
+                        <line x1="40" y1="190" x2="260" y2="190" class="svg-stroke" stroke-width="2"/>
+                        <text x="20" y="193" class="svg-fill-text font-mono text-xs">N</text>
+
+                        <!-- Nota lateral -->
+                        <rect x="225" y="65" width="135" height="80" rx="6" fill="none" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="3,3"/>
+                        <text x="235" y="85" class="svg-fill-text font-mono text-[10px] font-bold">Lógica de Selo:</text>
+                        <text x="235" y="102" class="svg-fill-text font-mono text-[9px]">1. Pulso em B1 energiza A1-A2</text>
+                        <text x="235" y="117" class="svg-fill-text font-mono text-[9px]">2. Contato 13-14 fecha</text>
+                        <text x="235" y="132" class="svg-fill-text font-mono text-[9px]">3. B0 interrompe o selo</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'rele_termico',
+                name: 'Relé Térmico de Sobrecarga',
+                shortName: 'Relé Térmico',
+                tag: '-FT1',
+                designation: 'Letra Código: F / FT',
+                category: 'Proteção',
+                norm: 'IEC 60947-4-1',
+                terminals: 'Potência: 1/L1-2/T1, 3/L2-4/T2, 5/L3-6/T3 | Aux: 95-96 (NF), 97-98 (NA)',
+                function: 'Proteger motores elétricos contra sobreaquecimento causado por sobrecarga mecânica no eixo, rotor bloqueado ou falta de fase, atuando sobre o circuito de comando do contator.',
+                principle: 'Possui três lâminas bimetálicas envolvidas por resistores de aquecimento percorridos pela corrente do motor. Em condição de sobrecarga, as lâminas dilatam de forma desigual e envergam, deslocando uma régua diferencial de disparo. Essa régua abre o contato auxiliar normalmente fechado (95-96), que está em série com a bobina do contator, desligando o motor, e fecha o contato (97-98) para sinalização de falha.',
+                specs: [
+                    { label: 'Faixa de Ajuste (Dial)', value: '0,10A até 800A (conforme modelo)' },
+                    { label: 'Classes de Disparo', value: 'Classe 10A, 10, 20 ou 30 (tempo de partida)' },
+                    { label: 'Rearme (Reset)', value: 'Manual (H) ou Automático (A) + Botão Teste' }
+                ],
+                applications: 'Acoplado diretamente na saída dos contatores de potência para proteção térmica de motores de indução trifásicos e monofásicos.',
+                safety: 'O relé térmico NÃO protege contra curto-circuito (não interrompe corrente de potência diretamente); deve sempre ser coordenado com fusíveis ou disjuntor-motor a montante. Ajuste o dial exatamente na corrente nominal (In) da placa do motor.',
+                svgSymbol: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- 3 Fases com elementos bimetálicos -->
+                        <!-- Fase 1 -->
+                        <line x1="70" y1="25" x2="70" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <polyline points="70,75 56,75 56,115 70,115" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="70" y1="115" x2="70" y2="175" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="50" y="38" class="svg-fill-text font-mono text-xs">1/L1</text>
+                        <text x="50" y="170" class="svg-fill-text font-mono text-xs">2/T1</text>
+
+                        <!-- Fase 2 -->
+                        <line x1="140" y1="25" x2="140" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <polyline points="140,75 126,75 126,115 140,115" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="140" y1="115" x2="140" y2="175" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="120" y="38" class="svg-fill-text font-mono text-xs">3/L2</text>
+                        <text x="120" y="170" class="svg-fill-text font-mono text-xs">4/T2</text>
+
+                        <!-- Fase 3 -->
+                        <line x1="210" y1="25" x2="210" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <polyline points="210,75 196,75 196,115 210,115" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="210" y1="115" x2="210" y2="175" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="190" y="38" class="svg-fill-text font-mono text-xs">5/L3</text>
+                        <text x="190" y="170" class="svg-fill-text font-mono text-xs">6/T3</text>
+
+                        <!-- Linha de atuação mecânica -->
+                        <line x1="56" y1="95" x2="325" y2="95" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+                        <!-- Contato Auxiliar 95-96 (NF) -->
+                        <line x1="275" y1="35" x2="275" y2="75" class="svg-stroke" stroke-width="2"/>
+                        <line x1="265" y1="75" x2="280" y2="75" class="svg-stroke" stroke-width="2"/>
+                        <line x1="275" y1="115" x2="265" y2="73" class="svg-stroke" stroke-width="2"/>
+                        <line x1="275" y1="115" x2="275" y2="165" class="svg-stroke" stroke-width="2"/>
+                        <text x="260" y="48" class="svg-fill-text font-mono text-xs">95</text>
+                        <text x="260" y="160" class="svg-fill-text font-mono text-xs">96</text>
+
+                        <!-- Contato Auxiliar 97-98 (NA) -->
+                        <line x1="335" y1="35" x2="335" y2="75" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="335" y1="115" x2="320" y2="78" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="335" y1="115" x2="335" y2="165" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="340" y="48" class="svg-fill-text font-mono text-xs">97</text>
+                        <text x="340" y="160" class="svg-fill-text font-mono text-xs">98</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="22" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">LIGAÇÃO DE PROTEÇÃO NO COMANDO</text>
+                        
+                        <!-- Bloco Relé Térmico -->
+                        <rect x="40" y="45" width="130" height="115" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="105" y="68" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">RELÉ -FT1</text>
+                        <text x="105" y="85" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">Ajuste: In Motor</text>
+                        
+                        <!-- Bornes Auxiliares no bloco -->
+                        <circle cx="155" cy="105" r="4" class="svg-fill-accent"/>
+                        <text x="132" y="109" class="svg-fill-text font-mono text-[10px]">95</text>
+                        <circle cx="155" cy="135" r="4" class="svg-fill-accent"/>
+                        <text x="132" y="139" class="svg-fill-text font-mono text-[10px]">96</text>
+
+                        <!-- Fiação Comando -->
+                        <line x1="155" y1="105" x2="230" y2="105" class="svg-stroke" stroke-width="2"/>
+                        <text x="192" y="98" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Fase Cmd</text>
+                        
+                        <polyline points="155,135 230,135 230,150" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="240" y="145" class="svg-fill-text font-mono text-[9px]">Série c/ Botões</text>
+
+                        <!-- Bobina K1 -->
+                        <rect x="212" y="150" width="36" height="24" fill="none" class="svg-stroke" stroke-width="2"/>
+                        <text x="230" y="166" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">K1</text>
+                        <line x1="230" y1="174" x2="230" y2="190" class="svg-stroke" stroke-width="2"/>
+                        <text x="242" y="188" class="svg-fill-text font-mono text-[10px]">N (A2)</text>
+
+                        <!-- Contato 97-98 Sinaleiro -->
+                        <rect x="275" y="55" width="85" height="65" rx="6" fill="none" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="3,3"/>
+                        <text x="317" y="75" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">97 - 98 (NA)</text>
+                        <text x="317" y="92" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Aciona Sinaleiro</text>
+                        <text x="317" y="106" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">de Falha (H2)</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'idr',
+                name: 'Interruptor Diferencial Residual (IDR / DR)',
+                shortName: 'IDR / DR',
+                tag: '-Q2',
+                designation: 'Letra Código: Q / F',
+                category: 'Proteção',
+                norm: 'ABNT NBR NM 61008-1 / NBR 5410',
+                terminals: '1/L1 - 2/T1 | 3/L2 - 4/T2 | 5/L3 - 6/T3 | N - N',
+                function: 'Proteger pessoas e animais contra choques elétricos (contatos diretos e indiretos) e prevenir incêndios causados por correntes de fuga à terra em instalações elétricas.',
+                principle: 'Baseia-se na Lei de Kirchhoff das Correntes através de um transformador toroidal interno (sensor somador). Todos os condutores vivos (fases e neutro) passam pelo interior desse núcleo toroidal. Em operação normal, a soma vetorial das correntes que entram e saem é zero. Se ocorrer uma fuga de corrente para a terra (ex: através do corpo humano ou falha de isolação), surge um desequilíbrio magnético no toroide que induz uma tensão no enrolamento sensor, disparando um relé polarizado de alta sensibilidade que abre os contatos em menos de 30ms.',
+                specs: [
+                    { label: 'Sensibilidade (IΔn)', value: '30mA (Alta sensibilidade - Pessoas) / 300mA (Incêndio)' },
+                    { label: 'Classes de Onda', value: 'Tipo AC (Senoidal), Tipo A (Pulsante CC), Tipo B' },
+                    { label: 'Polos Disponíveis', value: 'Bipolar (F+N) e Tetrapolar (3F+N)' }
+                ],
+                applications: 'Obrigatório pela NBR 5410 em circuitos de áreas molhadas (banheiros, cozinhas, áreas de serviço, piscinas), tomadas externas e circuitos terminais residenciais/comerciais.',
+                safety: 'Pressione o botão "T" (Teste) mensalmente para simular uma fuga controlada e validar o mecanismo mecânico de disparo. Nunca interligue o Neutro após o IDR com o barramento de Terra (PE), pois causará desarme intempestivo.',
+                svgSymbol: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- Condutores F1, F2, F3 e N -->
+                        <line x1="70" y1="20" x2="70" y2="65" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="130" y1="20" x2="130" y2="65" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="190" y1="20" x2="190" y2="65" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="250" y1="20" x2="250" y2="65" class="svg-stroke-highlight" stroke-width="2.5"/>
+
+                        <text x="55" y="32" class="svg-fill-text font-mono text-xs">1</text>
+                        <text x="115" y="32" class="svg-fill-text font-mono text-xs">3</text>
+                        <text x="175" y="32" class="svg-fill-text font-mono text-xs">5</text>
+                        <text x="235" y="32" class="svg-fill-text font-mono text-xs">N</text>
+
+                        <!-- Contatos de abertura -->
+                        <line x1="70" y1="105" x2="52" y2="68" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="130" y1="105" x2="112" y2="68" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="190" y1="105" x2="172" y2="68" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="250" y1="105" x2="232" y2="68" class="svg-stroke-highlight" stroke-width="2.5"/>
+
+                        <!-- Continuação inferior -->
+                        <line x1="70" y1="105" x2="70" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="130" y1="105" x2="130" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="190" y1="105" x2="190" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="250" y1="105" x2="250" y2="180" class="svg-stroke-highlight" stroke-width="2.5"/>
+
+                        <!-- Transformador Toroidal Somador (Elipse envolvendo todos os condutores) -->
+                        <ellipse cx="160" cy="142" rx="115" ry="14" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        
+                        <!-- Relé Diferencial conectado ao Toroide -->
+                        <line x1="275" y1="142" x2="310" y2="142" class="svg-stroke-highlight" stroke-width="2"/>
+                        <rect x="310" y="122" width="38" height="36" fill="none" class="svg-stroke" stroke-width="2"/>
+                        <text x="329" y="144" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">IΔ</text>
+
+                        <!-- Acoplamento mecânico do relé aos contatos -->
+                        <polyline points="329,122 329,86 60,86" fill="none" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+                        <text x="55" y="176" class="svg-fill-text font-mono text-xs">2</text>
+                        <text x="115" y="176" class="svg-fill-text font-mono text-xs">4</text>
+                        <text x="175" y="176" class="svg-fill-text font-mono text-xs">6</text>
+                        <text x="235" y="176" class="svg-fill-text font-mono text-xs">N</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">ESQUEMA DE LIGAÇÃO IDR BIPOLAR (F + N)</text>
+                        
+                        <!-- Entrada Fase e Neutro -->
+                        <line x1="120" y1="32" x2="120" y2="60" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="32" x2="180" y2="60" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <text x="105" y="45" class="svg-fill-text font-mono text-[10px]">FASE</text>
+                        <text x="188" y="45" class="svg-fill-text font-mono text-[10px]">NEUTRO</text>
+
+                        <!-- Bloco IDR -->
+                        <rect x="90" y="60" width="120" height="75" rx="6" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="150" y="82" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">IDR 30mA</text>
+                        <rect x="110" y="92" width="35" height="18" rx="3" fill="none" class="svg-stroke-highlight" stroke-width="1.5"/>
+                        <text x="127" y="104" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">TESTE</text>
+                        <rect x="155" y="92" width="35" height="18" rx="3" fill="none" class="svg-stroke" stroke-width="1.5"/>
+                        <text x="172" y="104" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">I / O</text>
+
+                        <!-- Saída Protegida -->
+                        <line x1="120" y1="135" x2="120" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="135" x2="180" y2="180" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <text x="55" y="162" class="svg-fill-text font-mono text-[9px]">Fase Protegida</text>
+                        <text x="188" y="162" class="svg-fill-text font-mono text-[9px]">Neutro Isolado (N')</text>
+
+                        <!-- Regra de Ouro -->
+                        <rect x="245" y="60" width="120" height="95" rx="6" fill="none" class="svg-stroke-highlight" stroke-width="1.5" stroke-dasharray="3,3"/>
+                        <text x="305" y="80" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">ATENÇÃO:</text>
+                        <text x="305" y="98" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">O Neutro de saída</text>
+                        <text x="305" y="112" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">NÃO pode tocar no</text>
+                        <text x="305" y="126" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Terra (PE) nem em</text>
+                        <text x="305" y="140" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">outros neutros!</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'dps',
+                name: 'Dispositivo de Proteção contra Surtos (DPS)',
+                shortName: 'DPS',
+                tag: '-F1',
+                designation: 'Letra Código: F / V',
+                category: 'Proteção',
+                norm: 'IEC 61643-11 / ABNT NBR 5410',
+                terminals: 'L / N (Topo) | PE / Terra (Base)',
+                function: 'Proteger equipamentos eletroeletrônicos e a isolação da instalação contra sobretensões transitórias (surtos) provocadas por descargas atmosféricas (raios) ou manobras na rede elétrica.',
+                principle: 'Utiliza internamente varistores de óxido de zinco (MOV) e/ou centelhadores a gás. Em tensão nominal normal, o varistor apresenta altíssima impedância (comporta-se como circuito aberto). Quando ocorre um pico de tensão acima do nível de proteção (Up), sua resistência cai drasticamente em nanossegundos, desviando a corrente de surto para o sistema de aterramento (PE) e grampeando a tensão em níveis seguros. Após o surto, retorna ao estado de alta impedância.',
+                specs: [
+                    { label: 'Classes de Ensaio', value: 'Classe I (10/350µs), Classe II (8/20µs), Classe III' },
+                    { label: 'Tensão Máx. Operação (Uc)', value: '175V, 275V, 385V ou 440V' },
+                    { label: 'Corrente Máx. Descarga (Imax)', value: '20kA, 40kA, 45kA até 100kA' }
+                ],
+                applications: 'Quadros de entrada (QGBT) após o disjuntor geral (Classe I/II), quadros de distribuição internos (Classe II) e próximo a cargas sensíveis (Classe III).',
+                safety: 'Verifique regularmente o visor de status mecânico do DPS (Verde = Operacional / Vermelho = Substituir cartucho). Os cabos de conexão do DPS devem ser os mais curtos possíveis (máximo 50cm somados) para evitar indutância parasita.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Linha da Fase Superior -->
+                        <line x1="60" y1="35" x2="300" y2="35" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="65" y="25" class="svg-fill-text font-mono text-xs">L1 / L2 / L3 / N</text>
+
+                        <!-- Derivação para DPS -->
+                        <circle cx="180" cy="35" r="4" class="svg-fill-accent"/>
+                        <line x1="180" y1="35" x2="180" y2="65" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Corpo do DPS (Retângulo com seta de descarga) -->
+                        <rect x="155" y="65" width="50" height="75" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        
+                        <!-- Símbolo interno de Varistor / Descarregador -->
+                        <polyline points="165,125 175,125 188,80 195,80" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <!-- Seta de surto -->
+                        <line x1="180" y1="65" x2="180" y2="112" class="svg-stroke" stroke-width="2"/>
+                        <polygon points="180,120 174,108 186,108" class="svg-fill-accent"/>
+
+                        <!-- Saída para Terra (PE) -->
+                        <line x1="180" y1="140" x2="180" y2="165" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="195" y="155" class="svg-fill-text font-mono text-xs">PE</text>
+
+                        <!-- Símbolo de Aterramento -->
+                        <line x1="160" y1="165" x2="200" y2="165" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="167" y1="173" x2="193" y2="173" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="174" y1="181" x2="186" y2="181" class="svg-stroke-highlight" stroke-width="2"/>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">LIGAÇÃO EM PARALELO (ESQUEMA TN-S)</text>
+                        
+                        <!-- Disjuntor Geral -->
+                        <rect x="35" y="45" width="75" height="60" rx="6" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="72" y="72" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">DISJUNTOR</text>
+                        <text x="72" y="86" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">GERAL</text>
+
+                        <!-- Barramento Fase e Neutro -->
+                        <line x1="110" y1="62" x2="340" y2="62" class="svg-stroke" stroke-width="2"/>
+                        <line x1="110" y1="88" x2="340" y2="88" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="320" y="56" class="svg-fill-text font-mono text-[10px]">FASE</text>
+                        <text x="315" y="83" class="svg-fill-text font-mono text-[10px]">NEUTRO</text>
+
+                        <!-- DPS 1 (Fase) -->
+                        <circle cx="175" cy="62" r="3" class="svg-fill-accent"/>
+                        <line x1="175" y1="62" x2="175" y2="105" class="svg-stroke" stroke-width="2"/>
+                        <rect x="155" y="105" width="40" height="48" rx="4" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="175" y="128" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">DPS</text>
+                        <text x="175" y="142" text-anchor="middle" class="svg-fill-text font-mono text-[8px]">275V</text>
+
+                        <!-- DPS 2 (Neutro) -->
+                        <circle cx="245" cy="88" r="3" class="svg-fill-accent"/>
+                        <line x1="245" y1="88" x2="245" y2="105" class="svg-stroke-highlight" stroke-width="2"/>
+                        <rect x="225" y="105" width="40" height="48" rx="4" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="245" y="128" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">DPS</text>
+                        <text x="245" y="142" text-anchor="middle" class="svg-fill-text font-mono text-[8px]">275V</text>
+
+                        <!-- Barramento de Equipotencialização (BEP / PE) -->
+                        <line x1="175" y1="153" x2="175" y2="175" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="245" y1="153" x2="245" y2="175" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="120" y1="175" x2="310" y2="175" class="svg-stroke-highlight" stroke-width="3"/>
+                        <text x="215" y="191" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">BARRAMENTO DE TERRA (PE / BEP)</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'tc',
+                name: 'Transformador de Corrente (TC)',
+                shortName: 'Transformador Corrente',
+                tag: '-TA1',
+                designation: 'Letra Código: T / TA',
+                category: 'Medição e Transformação',
+                norm: 'IEC 61869-2 / ABNT NBR 6856',
+                terminals: 'Primário: P1 - P2 | Secundário: S1 - S2 (ou k - l)',
+                function: 'Reduzir correntes elétricas elevadas de um circuito primário para valores padronizados e seguros (geralmente 5A ou 1A) no secundário, permitindo a medição por amperímetros, multimedidores e relés de proteção com isolação galvânica.',
+                principle: 'Funciona por indução eletromagnética (Lei de Faraday). O condutor primário (passante pelo centro da janela ou conectado a P1-P2) atua como um enrolamento de uma ou poucas espiras. O fluxo magnético alternado gerado no núcleo toroidal induz no enrolamento secundário (S1-S2, com centenas de espiras) uma corrente proporcionalmente reduzida segundo a relação de transformação (ex: 200/5A = razão 40:1).',
+                specs: [
+                    { label: 'Corrente Secundária Padrão', value: '5A ou 1A' },
+                    { label: 'Classe de Exatidão', value: '0,2 / 0,5 / 1,0 (Medição) ou 5P20 / 10P10 (Proteção)' },
+                    { label: 'Carga Nominal (Burden)', value: '2,5VA, 5VA, 10VA, 15VA, 30VA' }
+                ],
+                applications: 'Painéis de medição de energia, analisadores de qualidade de energia, relés de sobrecorrente em subestações e amperímetros de painel.',
+                safety: 'PERIGO CRÍTICO: NUNCA deixe o secundário (S1-S2) de um TC aberto enquanto houver corrente circulando no primário! Isso provoca saturação extrema do núcleo e surgimento de tensões altíssimas (milhares de volts) nos bornes S1-S2, com risco fatal de choque elétrico e explosão do TC. Sempre curto-circuite S1-S2 antes de desconectar instrumentos.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Condutor Primário P1 - P2 -->
+                        <line x1="60" y1="80" x2="300" y2="80" class="svg-stroke" stroke-width="3.5"/>
+                        <text x="65" y="68" class="svg-fill-text font-mono text-xs font-bold">P1 (K)</text>
+                        <text x="260" y="68" class="svg-fill-text font-mono text-xs font-bold">P2 (L)</text>
+
+                        <!-- Núcleo Toroidal / Enrolamento Secundário -->
+                        <circle cx="180" cy="80" r="24" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        
+                        <!-- Derivações Secundário S1 e S2 -->
+                        <line x1="168" y1="101" x2="168" y2="155" class="svg-stroke" stroke-width="2"/>
+                        <line x1="192" y1="101" x2="192" y2="155" class="svg-stroke" stroke-width="2"/>
+                        
+                        <text x="145" y="145" class="svg-fill-text font-mono text-xs">S1 (k)</text>
+                        <text x="198" y="145" class="svg-fill-text font-mono text-xs">S2 (l)</text>
+
+                        <!-- Aterramento de segurança em S2 -->
+                        <polyline points="192,155 225,155 225,170" fill="none" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <line x1="213" y1="170" x2="237" y2="170" class="svg-stroke-secondary" stroke-width="2"/>
+                        <line x1="217" y1="175" x2="233" y2="175" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <line x1="221" y1="180" x2="229" y2="180" class="svg-stroke-secondary" stroke-width="1"/>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">MEDIÇÃO COM AMPERÍMETRO ANALÓGICO / DIGITAL</text>
+                        
+                        <!-- Cabo de Potência passando pela janela -->
+                        <line x1="30" y1="75" x2="350" y2="75" class="svg-stroke-highlight" stroke-width="4"/>
+                        <text x="40" y="65" class="svg-fill-text font-mono text-[10px]">Fonte (P1)</text>
+                        <text x="295" y="65" class="svg-fill-text font-mono text-[10px]">Carga (P2)</text>
+
+                        <!-- Corpo do TC Janela -->
+                        <rect x="155" y="42" width="50" height="66" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2.5"/>
+                        <text x="180" y="35" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">TC 300/5A</text>
+                        
+                        <!-- Bornes S1 e S2 -->
+                        <circle cx="168" cy="108" r="3" class="svg-fill-accent"/>
+                        <circle cx="192" cy="108" r="3" class="svg-fill-accent"/>
+                        <text x="152" y="120" class="svg-fill-text font-mono text-[10px]">S1</text>
+                        <text x="197" y="120" class="svg-fill-text font-mono text-[10px]">S2</text>
+
+                        <!-- Fiação até o Amperímetro -->
+                        <polyline points="168,108 168,155 150,155" fill="none" class="svg-stroke" stroke-width="2"/>
+                        <polyline points="192,108 192,155 210,155" fill="none" class="svg-stroke" stroke-width="2"/>
+
+                        <!-- Instrumento Amperímetro -->
+                        <circle cx="180" cy="162" r="22" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="180" y="167" text-anchor="middle" class="svg-fill-text font-mono text-sm font-bold">A</text>
+
+                        <!-- Aterramento S2 -->
+                        <polyline points="202,155 245,155 245,172" fill="none" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <line x1="233" y1="172" x2="257" y2="172" class="svg-stroke-secondary" stroke-width="2"/>
+                        <line x1="238" y1="177" x2="252" y2="177" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <text x="262" y="176" class="svg-fill-text font-mono text-[9px]">Terra S2</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'motor_trifasico',
+                name: 'Motor de Indução Trifásico (MIT - Gaiola)',
+                shortName: 'Motor Trifásico',
+                tag: '-M1',
+                designation: 'Letra Código: M',
+                category: 'Máquinas e Potência',
+                norm: 'IEC 60034-1 / ABNT NBR 17094',
+                terminals: '6 Pontas: U1-U2, V1-V2, W1-W2 | 12 Pontas: U1..W4 | PE (Carcaça)',
+                function: 'Converter energia elétrica trifásica em energia mecânica rotativa no eixo com alto rendimento, robustez e baixo custo de manutenção.',
+                principle: 'Ao alimentar as três bobinas do estator defasadas em 120° elétricos com tensão trifásica, cria-se um Campo Magnético Girante (velocidade síncrona ns = 120·f / p). Esse campo girante corta as barras condutoras de alumínio ou cobre do rotor em gaiola de esquilo, induzindo correntes por indução eletromagnética. A interação entre as correntes induzidas no rotor e o campo girante do estator gera o conjugado (torque) eletromagnético que faz o rotor girar em velocidade ligeiramente inferior à síncrona (escorregamento).',
+                specs: [
+                    { label: 'Tensões Padrão (6 pontas)', value: '220V (Triângulo Δ) / 380V (Estrela Y)' },
+                    { label: 'Polaridade & Rotação (60Hz)', value: '2P (~3500rpm), 4P (~1750rpm), 6P (~1150rpm)' },
+                    { label: 'Rendimento & Proteção', value: 'IR3 Premium / Grau IP55 / Isolação Classe F' }
+                ],
+                applications: 'Bombas centrífugas, ventiladores, esteiras transportadoras, compressores, moinhos, pontes rolantes e máquinas operatrizes em geral.',
+                safety: 'Sempre aterre a carcaça do motor pelo borne PE interno à caixa de ligação. Confira o fechamento das chapas de ligação (Δ ou Y) antes de energizar para não queimar o enrolamento por sobretensão.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Linhas de alimentação U1, V1, W1 -->
+                        <line x1="130" y1="20" x2="130" y2="62" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="20" x2="180" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="230" y1="20" x2="230" y2="62" class="svg-stroke" stroke-width="2.5"/>
+
+                        <text x="110" y="35" class="svg-fill-text font-mono text-xs">U1</text>
+                        <text x="160" y="35" class="svg-fill-text font-mono text-xs">V1</text>
+                        <text x="236" y="35" class="svg-fill-text font-mono text-xs">W1</text>
+
+                        <!-- Círculo do Motor -->
+                        <circle cx="180" cy="105" r="50" class="svg-fill-bg svg-stroke" stroke-width="3"/>
+                        <text x="180" y="102" text-anchor="middle" class="svg-fill-text font-mono text-2xl font-bold">M</text>
+                        <text x="180" y="124" text-anchor="middle" class="svg-fill-text font-mono text-sm font-bold">3 ~</text>
+
+                        <!-- Condutor de Proteção PE (Terra) -->
+                        <polyline points="224,130 270,130 270,165" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <text x="242" y="123" class="svg-fill-text font-mono text-xs">PE</text>
+                        <line x1="252" y1="165" x2="288" y2="165" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="258" y1="172" x2="282" y2="172" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="264" y1="179" x2="276" y2="179" class="svg-stroke-highlight" stroke-width="2"/>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- Fechamento Triângulo (220V) à Esquerda -->
+                        <rect x="20" y="25" width="155" height="155" rx="8" fill="none" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <text x="97" y="45" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">TRIÂNGULO (Δ) - 220V</text>
+                        
+                        <!-- Bornes Superiores -->
+                        <circle cx="55" cy="75" r="5" class="svg-fill-accent"/>
+                        <circle cx="97" cy="75" r="5" class="svg-fill-accent"/>
+                        <circle cx="140" cy="75" r="5" class="svg-fill-accent"/>
+                        <text x="55" y="65" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">U1(1)</text>
+                        <text x="97" y="65" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">V1(2)</text>
+                        <text x="140" y="65" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">W1(3)</text>
+
+                        <!-- Bornes Inferiores -->
+                        <circle cx="55" cy="135" r="5" class="svg-fill-accent"/>
+                        <circle cx="97" cy="135" r="5" class="svg-fill-accent"/>
+                        <circle cx="140" cy="135" r="5" class="svg-fill-accent"/>
+                        <text x="55" y="152" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">W2(6)</text>
+                        <text x="97" y="152" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">U2(4)</text>
+                        <text x="140" y="152" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">V2(5)</text>
+
+                        <!-- Chapas verticais -->
+                        <line x1="55" y1="75" x2="55" y2="135" class="svg-stroke-highlight" stroke-width="3"/>
+                        <line x1="97" y1="75" x2="97" y2="135" class="svg-stroke-highlight" stroke-width="3"/>
+                        <line x1="140" y1="75" x2="140" y2="135" class="svg-stroke-highlight" stroke-width="3"/>
+                        <text x="97" y="170" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Alimentação: L1, L2, L3</text>
+
+                        <!-- Fechamento Estrela (380V) à Direita -->
+                        <rect x="205" y="25" width="155" height="155" rx="8" fill="none" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <text x="282" y="45" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">ESTRELA (Y) - 380V</text>
+
+                        <!-- Bornes Superiores -->
+                        <circle cx="240" cy="75" r="5" class="svg-fill-accent"/>
+                        <circle cx="282" cy="75" r="5" class="svg-fill-accent"/>
+                        <circle cx="325" cy="75" r="5" class="svg-fill-accent"/>
+                        <text x="240" y="65" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">U1(1)</text>
+                        <text x="282" y="65" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">V1(2)</text>
+                        <text x="325" y="65" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">W1(3)</text>
+
+                        <!-- Bornes Inferiores -->
+                        <circle cx="240" cy="135" r="5" class="svg-fill-accent"/>
+                        <circle cx="282" cy="135" r="5" class="svg-fill-accent"/>
+                        <circle cx="325" cy="135" r="5" class="svg-fill-accent"/>
+                        <text x="240" y="152" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">W2(6)</text>
+                        <text x="282" y="152" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">U2(4)</text>
+                        <text x="325" y="152" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">V2(5)</text>
+
+                        <!-- Chapa horizontal fechando estrela -->
+                        <line x1="240" y1="135" x2="325" y2="135" class="svg-stroke-highlight" stroke-width="3"/>
+                        <text x="282" y="170" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Centro Estrela Fechado</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'fusivel_diazed',
+                name: 'Fusível Diazed / NH (Retardado ou Ultra-Rápido)',
+                shortName: 'Fusível Diazed/NH',
+                tag: '-F2',
+                designation: 'Letra Código: F',
+                category: 'Proteção',
+                norm: 'IEC 60269 / ABNT NBR IEC 60269',
+                terminals: 'Entrada: 1 (Base) | Saída: 2 (Tampa/Rosca)',
+                function: 'Proteger circuitos e componentes contra correntes de curto-circuito elevadas e sobrecargas através da interrupção física definitiva do circuito por fusão do elo condutor.',
+                principle: 'Contém um elo fusível metálico calibrado (prata ou cobre) imerso em areia de quartzo pura dentro de um corpo cerâmico de alta resistência mecânica e térmica. Quando a corrente excede a curva tempo-corrente suportada (I²t), o elo atinge seu ponto de fusão e se rompe. A areia de quartzo absorve a energia térmica e extingue imediatamente o arco elétrico formado, impedindo a reignição.',
+                specs: [
+                    { label: 'Categorias de Atuação', value: 'gG/gL (Uso geral/cabos), aM (Motores), aR (Semicondutores)' },
+                    { label: 'Capacidade de Ruptura', value: '50kA a 120kA (Altíssima capacidade)' },
+                    { label: 'Correntes Nominais', value: 'Diazed: 2A a 63A | NH: 4A a 1250A' }
+                ],
+                applications: 'Proteção de entrada de painéis industriais, bancos de capacitores, circuitos de comando e proteção ultra-rápida (aR) de inversores de frequência e soft-starters.',
+                safety: 'Para fusíveis NH, utilize sempre o punho saca-fusíveis isolado e EPIs adequados (luva isolante e protetor facial). Nunca substitua um fusível queimado por arames ou modelos de amperagem superior.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Condutor vertical passando pelo interior do retângulo (Norma IEC) -->
+                        <line x1="180" y1="20" x2="180" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        
+                        <!-- Corpo do Fusível -->
+                        <rect x="160" y="55" width="40" height="90" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        
+                        <!-- Identificação de bornes e tag -->
+                        <text x="162" y="35" class="svg-fill-text font-mono text-xs">1</text>
+                        <text x="162" y="175" class="svg-fill-text font-mono text-xs">2</text>
+                        <text x="212" y="105" class="svg-fill-text font-mono text-sm font-bold">-F2 (gG)</text>
+                        
+                        <!-- Detalhe indicador de fusão -->
+                        <circle cx="180" cy="100" r="4" class="svg-fill-accent"/>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="22" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">COORDENAÇÃO FUSÍVEL + CONTATOR + RELÉ</text>
+                        
+                        <!-- 3 Fusíveis na entrada -->
+                        <line x1="100" y1="35" x2="100" y2="95" class="svg-stroke" stroke-width="2"/>
+                        <rect x="90" y="48" width="20" height="35" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        
+                        <line x1="190" y1="35" x2="190" y2="95" class="svg-stroke" stroke-width="2"/>
+                        <rect x="180" y="48" width="20" height="35" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        
+                        <line x1="280" y1="35" x2="280" y2="95" class="svg-stroke" stroke-width="2"/>
+                        <rect x="270" y="48" width="20" height="35" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="45" y="70" class="svg-fill-text font-mono text-[10px] font-bold">FUSÍVEIS</text>
+
+                        <!-- Bloco Contator -->
+                        <rect x="75" y="95" width="230" height="38" rx="5" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="190" y="118" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">CONTATOR PRINCIPAL (-K1)</text>
+
+                        <!-- Saída para Carga -->
+                        <line x1="100" y1="133" x2="100" y2="175" class="svg-stroke" stroke-width="2"/>
+                        <line x1="190" y1="133" x2="190" y2="175" class="svg-stroke" stroke-width="2"/>
+                        <line x1="280" y1="133" x2="280" y2="175" class="svg-stroke" stroke-width="2"/>
+                        <text x="190" y="190" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">PROTEÇÃO CONTRA CURTO-CIRCUITO (Até 100kA)</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'botoeira',
+                name: 'Botoeira de Comando (Pulso / Emergência)',
+                shortName: 'Botoeira',
+                tag: '-S1 / -S0',
+                designation: 'Letra Código: S / B',
+                category: 'Sinalização e Botoeiras',
+                norm: 'IEC 60947-5-1',
+                terminals: 'Contato NA: 3 - 4 (ou 13 - 14) | Contato NF: 1 - 2 (ou 21 - 22)',
+                function: 'Permitir a intervenção manual do operador no circuito de comando para iniciar, parar, resetar ou interromper em emergência uma máquina ou processo.',
+                principle: 'Consiste em um atuador mecânico frontal (faceado, saliente, cogumelo com trava) acoplado a blocos de contatos elétricos modulares de dupla ruptura. Ao pressionar o botão, o êmbolo desloca a ponte móvel: nos blocos NA (Normalmente Aberto, verde), fecha o circuito; nos blocos NF (Normalmente Fechado, vermelho), abre o circuito. Em botoeiras de emergência, há retenção mecânica que exige giro ou puxão para destravar.',
+                specs: [
+                    { label: 'Diâmetro de Furação', value: '22mm (Padrão industrial) ou 30mm' },
+                    { label: 'Cores Normatizadas', value: 'Verde (Liga), Vermelho (Desliga/Emerg.), Amarelo, Azul' },
+                    { label: 'Grau de Proteção Frontal', value: 'IP65 / IP66 (Resistente a poeira e jatos de água)' }
+                ],
+                applications: 'Portas de painéis elétricos, mesas de comando, botoeiras pendentes de pontes rolantes e linhas de segurança (NR-12).',
+                safety: 'Botoeiras de emergência (cogumelo vermelho sobre fundo amarelo) devem ter ruptura positiva nos contatos NF e nunca podem ser usadas para paradas operacionais rotineiras.',
+                svgSymbol: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <!-- Botoeira NA (Esquerda) -->
+                        <text x="105" y="25" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">PULSO NA (LIGA)</text>
+                        <line x1="120" y1="40" x2="120" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="120" y1="125" x2="100" y2="78" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="120" y1="125" x2="120" y2="165" class="svg-stroke" stroke-width="2.5"/>
+                        
+                        <!-- Atuador de pulso -->
+                        <line x1="65" y1="100" x2="109" y2="100" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="4,3"/>
+                        <polyline points="65,88 55,88 55,112 65,112" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="130" y="55" class="svg-fill-text font-mono text-xs">3 (13)</text>
+                        <text x="130" y="158" class="svg-fill-text font-mono text-xs">4 (14)</text>
+
+                        <!-- Divisor central -->
+                        <line x1="190" y1="20" x2="190" y2="180" class="svg-stroke-secondary" stroke-width="1" stroke-dasharray="2,4"/>
+
+                        <!-- Botoeira Emergência NF com Trava (Direita) -->
+                        <text x="285" y="25" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">EMERGÊNCIA NF</text>
+                        <line x1="305" y1="40" x2="305" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="292" y1="75" x2="312" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="305" y1="125" x2="294" y2="73" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="305" y1="125" x2="305" y2="165" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Atuador Cogumelo + Trava -->
+                        <line x1="242" y1="100" x2="299" y2="100" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="4,3"/>
+                        <path d="M 242 82 A 18 18 0 0 0 242 118 Z" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <!-- Símbolo trava -->
+                        <polyline points="262,100 268,92 274,100" fill="none" class="svg-stroke-highlight" stroke-width="1.5"/>
+
+                        <text x="315" y="55" class="svg-fill-text font-mono text-xs">1 (21)</text>
+                        <text x="315" y="158" class="svg-fill-text font-mono text-xs">2 (22)</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="22" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">PARTE TRASEIRA DO BLOCO DE CONTATOS (22mm)</text>
+                        
+                        <!-- Bloco Verde NA -->
+                        <rect x="45" y="45" width="120" height="115" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="105" y="68" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">BLOCO NA</text>
+                        <circle cx="75" cy="95" r="7" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="75" y="115" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">3 / 13</text>
+                        <circle cx="135" cy="95" r="7" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="135" y="115" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">4 / 14</text>
+                        <text x="105" y="145" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Fecha ao pressionar</text>
+
+                        <!-- Bloco Vermelho NF -->
+                        <rect x="215" y="45" width="120" height="115" rx="8" class="svg-fill-bg svg-stroke-highlight" stroke-width="2"/>
+                        <text x="275" y="68" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">BLOCO NF</text>
+                        <circle cx="245" cy="95" r="7" fill="none" class="svg-stroke" stroke-width="2"/>
+                        <text x="245" y="115" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">1 / 21</text>
+                        <circle cx="305" cy="95" r="7" fill="none" class="svg-stroke" stroke-width="2"/>
+                        <text x="305" y="115" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">2 / 22</text>
+                        <text x="275" y="145" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Abre ao pressionar</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'seccionadora',
+                name: 'Chave Seccionadora Sob Carga',
+                shortName: 'Seccionadora',
+                tag: '-QS1',
+                designation: 'Letra Código: Q / QS',
+                category: 'Manobra e Comando',
+                norm: 'IEC 60947-3',
+                terminals: '1/L1 - 2/T1 | 3/L2 - 4/T2 | 5/L3 - 6/T3',
+                function: 'Garantir o isolamento elétrico visível e seguro de um painel, máquina ou ramal da fonte de alimentação para realização de manutenção, além de permitir manobras manuais de abertura/fechamento.',
+                principle: 'Utiliza facas ou contatos rotativos de dupla interrupção acionados por uma manopla externa com mola de abertura/fechamento brusco (independente da velocidade da mão do operador). Possui distância de isolamento aumentada entre contatos abertos conforme norma IEC para suportar tensões de impulso sem risco de arco elétrico.',
+                specs: [
+                    { label: 'Correntes Nominais', value: '16A, 25A, 40A, 63A, 100A até 3150A' },
+                    { label: 'Categorias', value: 'AC-21A, AC-22A, AC-23A (Manobra de motores)' },
+                    { label: 'Recurso de Segurança', value: 'Manopla cadeável (LOTO) na posição OFF' }
+                ],
+                applications: 'Chave geral de painéis de máquinas industriais (NR-12), caixas de manobra locais junto a motores e entrada de quadros gerais.',
+                safety: 'Utilize sempre o bloqueio por cadeado (Lockout/Tagout - LOTO) na manopla na posição "0 / OFF" antes de iniciar qualquer intervenção no equipamento.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- 3 Polos de Seccionamento -->
+                        <!-- Polo 1 -->
+                        <line x1="100" y1="25" x2="100" y2="70" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="90" y1="70" x2="110" y2="70" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="100" y1="125" x2="80" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="100" y1="125" x2="100" y2="175" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Polo 2 -->
+                        <line x1="180" y1="25" x2="180" y2="70" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="170" y1="70" x2="190" y2="70" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="125" x2="160" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="125" x2="180" y2="175" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Polo 3 -->
+                        <line x1="260" y1="25" x2="260" y2="70" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="250" y1="70" x2="270" y2="70" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="260" y1="125" x2="240" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="260" y1="125" x2="260" y2="175" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Acoplamento e Manopla -->
+                        <line x1="50" y1="100" x2="250" y2="100" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="5,4"/>
+                        <line x1="50" y1="82" x2="50" y2="118" class="svg-stroke-highlight" stroke-width="3"/>
+                        <line x1="36" y1="100" x2="50" y2="100" class="svg-stroke-highlight" stroke-width="3"/>
+
+                        <text x="82" y="38" class="svg-fill-text font-mono text-xs">1/L1</text>
+                        <text x="162" y="38" class="svg-fill-text font-mono text-xs">3/L2</text>
+                        <text x="242" y="38" class="svg-fill-text font-mono text-xs">5/L3</text>
+                        <text x="82" y="170" class="svg-fill-text font-mono text-xs">2/T1</text>
+                        <text x="162" y="170" class="svg-fill-text font-mono text-xs">4/T2</text>
+                        <text x="242" y="170" class="svg-fill-text font-mono text-xs">6/T3</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="22" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">INTERTRAVAMENTO MECÂNICO DE PORTA (NR-12)</text>
+                        
+                        <!-- Corpo da Seccionadora -->
+                        <rect x="65" y="45" width="120" height="110" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="125" y="75" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">SECCIONADORA</text>
+                        <text x="125" y="92" text-anchor="middle" class="svg-fill-text font-mono text-xs">-QS1</text>
+                        <circle cx="125" cy="122" r="16" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <line x1="115" y1="132" x2="135" y2="112" class="svg-stroke-highlight" stroke-width="2.5"/>
+
+                        <!-- Eixo Prolongador até a Porta -->
+                        <line x1="185" y1="100" x2="255" y2="100" class="svg-stroke-secondary" stroke-width="3"/>
+                        <text x="220" y="90" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Eixo</text>
+
+                        <!-- Manopla Externa + Cadeado -->
+                        <rect x="255" y="55" width="90" height="90" rx="8" fill="none" class="svg-stroke-highlight" stroke-width="2"/>
+                        <text x="300" y="78" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">MANOPLA</text>
+                        <text x="300" y="95" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Trava Porta em ON</text>
+                        <text x="300" y="115" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Aceita até 3</text>
+                        <text x="300" y="128" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Cadeados (LOTO)</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'capacitor_pf',
+                name: 'Capacitor de Correção de Fator de Potência',
+                shortName: 'Capacitor Potência',
+                tag: '-C1',
+                designation: 'Letra Código: C',
+                category: 'Máquinas e Potência',
+                norm: 'IEC 60831-1 / ABNT NBR IEC 60831',
+                terminals: 'Trifásico: L1, L2, L3 (Ligação Interna em Δ)',
+                function: 'Fornecer energia reativa capacitiva (kVAr) localmente para compensar a energia reativa indutiva absorvida por motores e transformadores, elevando o Fator de Potência (cos φ) acima de 0,92 e evitando multas na fatura de energia.',
+                principle: 'Constituído por filmes de polipropileno metalizado autorregenerativo enrolados em células trifásicas. Sob tensão alternada, a corrente no capacitor avança 90° em relação à tensão, gerando potência reativa capacitiva que anula parte da corrente reativa atrasada das cargas indutivas, reduzindo a corrente total nos cabos e transformadores. Possui resistores de descarga integrados.',
+                specs: [
+                    { label: 'Potência Reativa', value: '0,5 kVAr a 50 kVAr por célula/unidade' },
+                    { label: 'Tensões Nominais', value: '220V, 380V, 440V ou 480V (50/60Hz)' },
+                    { label: 'Proteção Interna', value: 'Dispositivo interruptor por sobrepressão' }
+                ],
+                applications: 'Bancos automáticos de capacitores (controlados por controlador de FP) ou bancos fixos instalados junto a grandes motores e subestações.',
+                safety: 'PERIGO DE ENERGIA ARMAZENADA: Após desligar o banco de capacitores, aguarde no mínimo 3 minutos para que os resistores de descarga reduzam a tensão residual a menos de 50V antes de tocar nos bornes. Sempre utilize contatores próprios para manobra de capacitores (com resistores de pré-carga).',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- 3 Fases -->
+                        <line x1="100" y1="25" x2="100" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="25" x2="180" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="260" y1="25" x2="260" y2="75" class="svg-stroke" stroke-width="2.5"/>
+
+                        <text x="82" y="38" class="svg-fill-text font-mono text-xs">L1</text>
+                        <text x="162" y="38" class="svg-fill-text font-mono text-xs">L2</text>
+                        <text x="242" y="38" class="svg-fill-text font-mono text-xs">L3</text>
+
+                        <!-- Placas dos Capacitores -->
+                        <!-- C1 -->
+                        <line x1="80" y1="75" x2="120" y2="75" class="svg-stroke-highlight" stroke-width="3"/>
+                        <line x1="80" y1="90" x2="120" y2="90" class="svg-stroke-highlight" stroke-width="3"/>
+                        
+                        <!-- C2 -->
+                        <line x1="160" y1="75" x2="200" y2="75" class="svg-stroke-highlight" stroke-width="3"/>
+                        <line x1="160" y1="90" x2="200" y2="90" class="svg-stroke-highlight" stroke-width="3"/>
+
+                        <!-- C3 -->
+                        <line x1="240" y1="75" x2="280" y2="75" class="svg-stroke-highlight" stroke-width="3"/>
+                        <line x1="240" y1="90" x2="280" y2="90" class="svg-stroke-highlight" stroke-width="3"/>
+
+                        <!-- Fechamento inferior -->
+                        <polyline points="100,90 100,135 260,135 260,90" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="90" x2="180" y2="135" class="svg-stroke" stroke-width="2.5"/>
+
+                        <!-- Resistor de Descarga integrado -->
+                        <line x1="180" y1="135" x2="180" y2="152" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <rect x="162" y="152" width="36" height="14" fill="none" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <text x="180" y="182" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">Célula Trifásica + Resistor Descarga</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">ESTÁGIO DE BANCO AUTOMÁTICO DE CAPACITORES</text>
+                        
+                        <!-- Proteção -->
+                        <rect x="130" y="32" width="120" height="32" rx="4" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="190" y="52" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">DISJUNTOR / FUSÍVEL NH</text>
+
+                        <!-- Linhas -->
+                        <line x1="150" y1="64" x2="150" y2="85" class="svg-stroke" stroke-width="2"/>
+                        <line x1="190" y1="64" x2="190" y2="85" class="svg-stroke" stroke-width="2"/>
+                        <line x1="230" y1="64" x2="230" y2="85" class="svg-stroke" stroke-width="2"/>
+
+                        <!-- Contator Especial para Capacitores -->
+                        <rect x="115" y="85" width="150" height="38" rx="4" class="svg-fill-bg svg-stroke-highlight" stroke-width="2"/>
+                        <text x="190" y="102" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">CONTATOR P/ CAPACITOR</text>
+                        <text x="190" y="115" text-anchor="middle" class="svg-fill-text font-mono text-[8px]">(Com Resistores Pré-Carga)</text>
+
+                        <!-- Linhas para Capacitor -->
+                        <line x1="150" y1="123" x2="150" y2="145" class="svg-stroke" stroke-width="2"/>
+                        <line x1="190" y1="123" x2="190" y2="145" class="svg-stroke" stroke-width="2"/>
+                        <line x1="230" y1="123" x2="230" y2="145" class="svg-stroke" stroke-width="2"/>
+
+                        <!-- Unidade Capacitiva -->
+                        <rect x="130" y="145" width="120" height="42" rx="6" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="190" y="164" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">CAPACITOR 15 kVAr</text>
+                        <text x="190" y="178" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Aguardar 3min p/ descarga</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'inversor_freq',
+                name: 'Inversor de Frequência (VFD)',
+                shortName: 'Inversor Frequência',
+                tag: '-U1',
+                designation: 'Letra Código: U / A',
+                category: 'Máquinas e Potência',
+                norm: 'IEC 61800-5-1',
+                terminals: 'Entrada: L1, L2, L3 | Saída Motor: U, V, W | Controle: DI1..DIx, AI1, 0-10V',
+                function: 'Controlar de forma contínua e precisa a velocidade, o torque e o sentido de giro de motores de indução trifásicos, além de proporcionar partida e parada suaves com economia de energia.',
+                principle: 'Opera em três etapas eletrônicas: 1) Retificador: ponte de diodos converte a tensão alternada trifásica (CA) da rede em tensão contínua (CC); 2) Barramento CC (Link DC): banco de capacitores filtra e estabiliza a tensão contínua; 3) Inversor: transistores de potência IGBT chaveiam em alta frequência utilizando modulação por largura de pulso (PWM), sintetizando uma onda senoidal equivalente de tensão e frequência variáveis (ex: 0 a 120Hz) para o motor.',
+                specs: [
+                    { label: 'Modos de Controle', value: 'Escalar (V/f) ou Vetorial (Sensorless / Malha Fechada)' },
+                    { label: 'Frequência de Saída', value: '0,1 Hz a 400 Hz' },
+                    { label: 'Entradas / Saídas', value: 'Digitais (24VCC), Analógicas (0-10V / 4-20mA), Relé Falha' }
+                ],
+                applications: 'Controle de vazão em bombas e ventiladores, esteiras de produção com velocidade variável, elevadores, extrusoras e sistemas HVAC.',
+                safety: 'NUNCA instale contatores ou capacitores de correção de fator de potência na saída (U, V, W) entre o inversor e o motor. Aguarde a descarga total do Barramento CC antes de abrir a tampa.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Entrada L1, L2, L3 -->
+                        <line x1="135" y1="20" x2="135" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="20" x2="180" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="225" y1="20" x2="225" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="115" y="35" class="svg-fill-text font-mono text-xs">L1</text>
+                        <text x="160" y="35" class="svg-fill-text font-mono text-xs">L2</text>
+                        <text x="232" y="35" class="svg-fill-text font-mono text-xs">L3</text>
+
+                        <!-- Bloco Conversor AC / AC Variável (IEC) -->
+                        <rect x="110" y="55" width="140" height="90" rx="4" class="svg-fill-bg svg-stroke" stroke-width="2.5"/>
+                        <!-- Diagonal divisória -->
+                        <line x1="110" y1="145" x2="250" y2="55" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        
+                        <!-- Senoide Entrada (Superior Esquerdo) -->
+                        <path d="M 128 82 Q 138 68, 148 82 T 168 82" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <text x="148" y="102" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">60Hz Fixo</text>
+
+                        <!-- Senoide Variável Saída (Inferior Direito) -->
+                        <path d="M 185 118 Q 195 104, 205 118 T 225 118" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="192" y1="128" x2="220" y2="108" class="svg-stroke" stroke-width="1.5"/>
+                        <text x="208" y="138" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">f Variável</text>
+
+                        <!-- Saída U, V, W -->
+                        <line x1="135" y1="145" x2="135" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="180" y1="145" x2="180" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="225" y1="145" x2="225" y2="180" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="120" y="172" class="svg-fill-text font-mono text-xs">U</text>
+                        <text x="165" y="172" class="svg-fill-text font-mono text-xs">V</text>
+                        <text x="232" y="172" class="svg-fill-text font-mono text-xs">W</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">ARQUITETURA DE POTÊNCIA E CONTROLE (VFD)</text>
+                        
+                        <!-- Bloco Principal Inversor -->
+                        <rect x="35" y="38" width="185" height="130" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <text x="127" y="58" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">INVERSOR -U1</text>
+                        
+                        <!-- Etapas internas -->
+                        <rect x="48" y="70" width="46" height="45" rx="4" fill="none" class="svg-stroke-highlight" stroke-width="1.5"/>
+                        <text x="71" y="90" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">RETIF.</text>
+                        <text x="71" y="103" text-anchor="middle" class="svg-fill-text font-mono text-[8px]">CA→CC</text>
+
+                        <rect x="104" y="70" width="46" height="45" rx="4" fill="none" class="svg-stroke-secondary" stroke-width="1.5"/>
+                        <text x="127" y="90" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">LINK</text>
+                        <text x="127" y="103" text-anchor="middle" class="svg-fill-text font-mono text-[8px]">DC BUS</text>
+
+                        <rect x="160" y="70" width="46" height="45" rx="4" fill="none" class="svg-stroke-highlight" stroke-width="1.5"/>
+                        <text x="183" y="90" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">IGBT</text>
+                        <text x="183" y="103" text-anchor="middle" class="svg-fill-text font-mono text-[8px]">PWM</text>
+
+                        <text x="127" y="138" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Saída Blindada: U - V - W</text>
+                        <text x="127" y="153" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Parâmetros: P000..P999</text>
+
+                        <!-- Cartão de Controle à Direita -->
+                        <rect x="240" y="38" width="115" height="130" rx="8" fill="none" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="3,3"/>
+                        <text x="297" y="58" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">BORNES CONTROLE</text>
+                        <text x="252" y="80" class="svg-fill-text font-mono text-[9px]">• DI1: Gira / Para</text>
+                        <text x="252" y="98" class="svg-fill-text font-mono text-[9px]">• DI2: Reversão</text>
+                        <text x="252" y="116" class="svg-fill-text font-mono text-[9px]">• AI1: Potenciômetro</text>
+                        <text x="252" y="134" class="svg-fill-text font-mono text-[9px]">  (0-10VCC / 4-20mA)</text>
+                        <text x="252" y="152" class="svg-fill-text font-mono text-[9px]">• RL1: Relé Falha</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'transformador',
+                name: 'Transformador de Comando / Potência',
+                shortName: 'Transformador',
+                tag: '-T1',
+                designation: 'Letra Código: T',
+                category: 'Medição e Transformação',
+                norm: 'IEC 61558 / ABNT NBR 5356',
+                terminals: 'Primário (AT): H1 - H2 (ou 0 - 220V - 380V) | Secundário (BT): X1 - X2 (24V)',
+                function: 'Adequar os níveis de tensão alternada entre circuitos (elevar ou rebaixar) e prover isolamento galvânico seguro entre a rede de força e o circuito de comando.',
+                principle: 'Baseia-se na indução eletromagnética mútua entre dois ou mais enrolamentos isolados eletricamente, acoplados por um núcleo de chapas de aço-silício laminadas. A tensão alternada no primário gera um fluxo magnético variável no núcleo que induz uma tensão no secundário proporcional à relação do número de espiras (V1/V2 = N1/N2).',
+                specs: [
+                    { label: 'Potência Aparente', value: '50VA a 5000VA (Comando) / 15kVA a MVA (Potência)' },
+                    { label: 'Tensões Secundárias Comuns', value: '24VCA, 110VCA, 220VCA' },
+                    { label: 'Classe Térmica', value: 'Classe B (130°C) ou Classe F (155°C)' }
+                ],
+                applications: 'Alimentação de circuitos de comando em 24VCA (atendendo requisitos de segurança da NR-12), fontes de painéis e distribuição de energia.',
+                safety: 'Aterre o núcleo metálico do transformador e um dos bornes do secundário (X2) conforme esquema de aterramento do comando, protegendo primário e secundário com disjuntores adequados.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Primário -->
+                        <line x1="150" y1="20" x2="150" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="210" y1="20" x2="210" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="122" y="38" class="svg-fill-text font-mono text-xs">H1</text>
+                        <text x="218" y="38" class="svg-fill-text font-mono text-xs">H2</text>
+
+                        <!-- Círculo Superior (Enrolamento Primário) -->
+                        <circle cx="180" cy="78" r="32" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        
+                        <!-- Círculo Inferior (Enrolamento Secundário) -->
+                        <circle cx="180" cy="122" r="32" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+
+                        <!-- Secundário -->
+                        <line x1="150" y1="145" x2="150" y2="180" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="210" y1="145" x2="210" y2="180" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <text x="122" y="172" class="svg-fill-text font-mono text-xs">X1</text>
+                        <text x="218" y="172" class="svg-fill-text font-mono text-xs">X2</text>
+                        
+                        <text x="235" y="104" class="svg-fill-text font-mono text-xs font-bold">-T1 (380/24V)</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="20" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">TRANSFORMADOR DE COMANDO MULTITENSÃO</text>
+                        
+                        <!-- Bloco Trafo -->
+                        <rect x="85" y="38" width="210" height="125" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        
+                        <!-- Bornes Primário -->
+                        <text x="190" y="56" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">PRIMÁRIO (ENTRADA)</text>
+                        <circle cx="120" cy="72" r="4" class="svg-fill-accent"/>
+                        <circle cx="190" cy="72" r="4" class="svg-fill-accent"/>
+                        <circle cx="260" cy="72" r="4" class="svg-fill-accent"/>
+                        <text x="120" y="88" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">0V</text>
+                        <text x="190" y="88" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">220V</text>
+                        <text x="260" y="88" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">380V</text>
+
+                        <!-- Núcleo Simbólico -->
+                        <line x1="105" y1="102" x2="275" y2="102" class="svg-stroke-secondary" stroke-width="2"/>
+                        <line x1="105" y1="107" x2="275" y2="107" class="svg-stroke-secondary" stroke-width="2"/>
+
+                        <!-- Bornes Secundário -->
+                        <text x="190" y="125" text-anchor="middle" class="svg-fill-text font-mono text-[10px] font-bold">SECUNDÁRIO (SAÍDA ISOLADA)</text>
+                        <circle cx="145" cy="142" r="4" class="svg-fill-accent"/>
+                        <circle cx="235" cy="142" r="4" class="svg-fill-accent"/>
+                        <text x="145" y="156" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">0V (X2)</text>
+                        <text x="235" y="156" text-anchor="middle" class="svg-fill-text font-mono text-[10px]">24VCA (X1)</text>
+                        
+                        <text x="190" y="185" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Aterrar borne 0V (X2) e carcaça do núcleo</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'sinaleiro',
+                name: 'Sinaleiro Luminoso LED de Painel',
+                shortName: 'Sinaleiro LED',
+                tag: '-H1',
+                designation: 'Letra Código: H / P',
+                category: 'Sinalização e Botoeiras',
+                norm: 'IEC 60947-5-1',
+                terminals: 'Alimentação: X1 - X2',
+                function: 'Fornecer indicação visual imediata ao operador sobre o estado operacional de uma máquina ou painel (ligado, desligado, falha térmica, presença de tensão nas fases).',
+                principle: 'Utiliza diodos emissores de luz (LEDs) de alto brilho acoplados a um circuito eletrônico interno redutor/retificador de tensão e difusor óptico prismático. Quando energizado nos bornes X1 e X2, emite luz na cor padronizada com baixíssimo consumo de corrente (~20mA) e altíssima durabilidade.',
+                specs: [
+                    { label: 'Tensões de Alimentação', value: '24VCA/CC, 110VCA, 220VCA ou 380VCA' },
+                    { label: 'Cores Padrão (IEC 60204-1)', value: 'Verde (Operando), Vermelho (Falha/Parado), Amarelo (Alerta)' },
+                    { label: 'Vida Útil Estimada', value: '> 30.000 horas de operação contínua' }
+                ],
+                applications: 'Portas de quadros de comando, sinóticos de subestações, monitoramento de fases (R, S, T) e sinalização de atuação de relés.',
+                safety: 'Atenção à padronização de cores da empresa/norma: em painéis industriais modernos (IEC 60204-1), Vermelho indica emergência/falha e Verde indica condição normal/pronto ou em marcha.',
+                svgSymbol: `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <!-- Linha Superior X1 -->
+                        <line x1="180" y1="25" x2="180" y2="65" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="192" y="42" class="svg-fill-text font-mono text-xs">X1</text>
+
+                        <!-- Círculo com X interno (Símbolo IEC Lâmpada / Sinaleiro) -->
+                        <circle cx="180" cy="100" r="35" class="svg-fill-bg svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="155" y1="75" x2="205" y2="125" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="205" y1="75" x2="155" y2="125" class="svg-stroke-highlight" stroke-width="2.5"/>
+
+                        <!-- Linha Inferior X2 -->
+                        <line x1="180" y1="135" x2="180" y2="175" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="192" y="168" class="svg-fill-text font-mono text-xs">X2</text>
+                        <text x="230" y="105" class="svg-fill-text font-mono text-xs font-bold">-H1 (LED)</text>
+                    </svg>
+                `,
+                svgWiring: `
+                    <svg viewBox="0 0 380 200" class="w-full h-full max-w-md">
+                        <text x="190" y="22" text-anchor="middle" class="svg-fill-text font-mono text-[11px] font-bold">CÓDIGO DE CORES DE SINALIZAÇÃO (IEC 60204-1)</text>
+                        
+                        <!-- Card Verde -->
+                        <rect x="30" y="45" width="95" height="115" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <circle cx="77" cy="78" r="14" fill="#10b981"/>
+                        <text x="77" y="112" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">VERDE</text>
+                        <text x="77" y="130" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Motor Ligado /</text>
+                        <text x="77" y="143" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Condição Normal</text>
+
+                        <!-- Card Vermelho -->
+                        <rect x="142" y="45" width="95" height="115" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <circle cx="190" cy="78" r="14" fill="#ef4444"/>
+                        <text x="190" y="112" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">VERMELHO</text>
+                        <text x="190" y="130" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Emergência /</text>
+                        <text x="190" y="143" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Falha / Trip</text>
+
+                        <!-- Card Amarelo -->
+                        <rect x="255" y="45" width="95" height="115" rx="8" class="svg-fill-bg svg-stroke" stroke-width="2"/>
+                        <circle cx="302" cy="78" r="14" fill="#f59e0b"/>
+                        <text x="302" y="112" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">AMARELO</text>
+                        <text x="302" y="130" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Alerta / Atenção /</text>
+                        <text x="302" y="143" text-anchor="middle" class="svg-fill-text font-mono text-[9px]">Sobrecarga</text>
+                    </svg>
+                `
+            }
+        ];
+
+        // =========================================================================
+        // ESTADO DA APLICAÇÃO
+        // =========================================================================
+        let components = [];
+        let selectedComponentId = 'dtm';
+        let diagramMode = 'symbol'; // 'symbol' ou 'wiring'
+        const STORAGE_KEY = 'eletrocad_custom_components_v1';
+
+        // =========================================================================
+        // INICIALIZAÇÃO
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadComponents();
+            renderQuickChips();
+            filterComponents();
+            selectComponent(selectedComponentId);
+
+            // Listener de busca em tempo real
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', () => {
+                const clearBtn = document.getElementById('clearSearchBtn');
+                if (searchInput.value.trim().length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                filterComponents();
+            });
+        });
+
+        // Carregar peças padrão + peças salvas no LocalStorage
+        function loadComponents() {
+            let custom = [];
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) custom = JSON.parse(saved);
+            } catch (e) {
+                console.error('Erro ao ler LocalStorage:', e);
+            }
+            components = [...DEFAULT_COMPONENTS, ...custom];
+        }
+
+        // =========================================================================
+        // TEMA ESCURO / CLARO
+        // =========================================================================
+        function initTheme() {
+            const savedTheme = localStorage.getItem('eletrocad_theme');
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (savedTheme === 'light') {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('eletrocad_theme', 'light');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('eletrocad_theme', 'dark');
+                icon.className = 'fa-solid fa-sun';
+            }
+        }
+
+        // =========================================================================
+        // CHIPS DE ACESSO RÁPIDO E FILTRAGEM
+        // =========================================================================
+        function renderQuickChips() {
+            const container = document.getElementById('quickChipsContainer');
+            // Mantém o label inicial
+            const label = container.firstElementChild;
+            container.innerHTML = '';
+            container.appendChild(label);
+
+            const quickIds = ['dtm', 'contator', 'rele_termico', 'idr', 'dps', 'tc', 'motor_trifasico', 'inversor_freq'];
+            quickIds.forEach(id => {
+                const comp = components.find(c => c.id === id);
+                if (!comp) return;
+                const btn = document.createElement('button');
+                btn.className = 'shrink-0 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 dark:bg-slate-800 dark:hover:bg-sky-500/20 text-slate-700 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer';
+                btn.textContent = comp.shortName || comp.name;
+                btn.onclick = () => {
+                    document.getElementById('searchInput').value = '';
+                    document.getElementById('categoryFilter').value = 'ALL';
+                    document.getElementById('clearSearchBtn').classList.add('hidden');
+                    filterComponents();
+                    selectComponent(comp.id);
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function normalizeText(str) {
+            return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function filterComponents() {
+            const query = normalizeText(document.getElementById('searchInput').value.trim());
+            const category = document.getElementById('categoryFilter').value;
+
+            const filtered = components.filter(item => {
+                const matchesCategory = category === 'ALL' || item.category === category;
+                if (!matchesCategory) return false;
+
+                if (!query) return true;
+                const searchable = normalizeText(`${item.name} ${item.shortName} ${item.tag} ${item.category} ${item.function} ${item.norm}`);
+                return searchable.includes(query);
+            });
+
+            document.getElementById('resultCount').textContent = filtered.length;
+            renderComponentList(filtered);
+
+            // Se houver resultado e o item selecionado não estiver na lista filtrada, seleciona o primeiro automaticamente
+            if (filtered.length > 0 && !filtered.some(c => c.id === selectedComponentId)) {
+                selectComponent(filtered[0].id);
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            filterComponents();
+        }
+
+        function renderComponentList(list) {
+            const listEl = document.getElementById('componentsList');
+            listEl.innerHTML = '';
+
+            if (list.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-8 text-center space-y-2">
+                        <i class="fa-solid fa-magnifying-glass text-2xl text-slate-400"></i>
+                        <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Nenhuma peça encontrada</p>
+                        <p class="text-xs text-slate-400">Tente buscar por outro termo ou cadastre uma nova peça.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(item => {
+                const isSelected = item.id === selectedComponentId;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3.5 transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                    isSelected 
+                    ? 'bg-sky-50 dark:bg-sky-500/15 border-l-4 border-sky-500' 
+                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border-l-4 border-transparent'
+                }`;
+                btn.onclick = () => selectComponent(item.id);
+
+                btn.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-sky-700 dark:text-sky-400">${item.tag}</span>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${item.category}</span>
+                            ${item.isCustom ? '<span class="text-[10px] font-mono px-1.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400">Custom</span>' : ''}
+                        </div>
+                        <p class="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate mt-1">${item.name}</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs ${isSelected ? 'text-sky-500' : 'text-slate-400'}"></i>
+                `;
+                listEl.appendChild(btn);
+            });
+        }
+
+        // =========================================================================
+        // EXIBIÇÃO DOS DETALHES TÉCNICOS E DESENHO VETORIAL
+        // =========================================================================
+        function selectComponent(id) {
+            selectedComponentId = id;
+            const comp = components.find(c => c.id === id);
+            if (!comp) return;
+
+            // Atualiza destaque na lista lateral
+            filterComponentsOnlyHighlight();
+
+            // Preenche cabeçalho e textos
+            document.getElementById('compTag').textContent = comp.tag;
+            document.getElementById('compCategory').textContent = comp.category;
+            document.getElementById('compNorm').textContent = comp.norm || 'Norma IEC / ABNT';
+            document.getElementById('compName').textContent = comp.name;
+            document.getElementById('compTerminals').textContent = comp.terminals || 'Padrão IEC';
+            document.getElementById('compDesignation').textContent = comp.designation || `TAG: ${comp.tag}`;
+            document.getElementById('compFunction').textContent = comp.function;
+            document.getElementById('compPrinciple').textContent = comp.principle;
+            document.getElementById('compApplications').textContent = comp.applications || 'Instalações elétricas prediais e industriais.';
+            document.getElementById('compSafety').textContent = comp.safety || 'Seguir procedimentos de desenergização e bloqueio (NR-10).';
+
+            // Botão excluir para itens personalizados
+            const delBtn = document.getElementById('deleteCustomBtn');
+            if (comp.isCustom) {
+                delBtn.classList.remove('hidden');
+                delBtn.classList.add('flex');
+            } else {
+                delBtn.classList.add('hidden');
+                delBtn.classList.remove('flex');
+            }
+
+            // Especificações técnicas
+            const specsGrid = document.getElementById('compSpecsGrid');
+            specsGrid.innerHTML = '';
+            const specs = comp.specs || [
+                { label: 'Norma de Referência', value: comp.norm || 'IEC 60617' },
+                { label: 'Identificação', value: comp.tag },
+                { label: 'Categoria', value: comp.category }
+            ];
+            specs.forEach(s => {
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800';
+                div.innerHTML = `
+                    <span class="block text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">${s.label}</span>
+                    <span class="block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">${s.value}</span>
+                `;
+                specsGrid.appendChild(div);
+            });
+
+            renderDiagramSVG();
+        }
+
+        function filterComponentsOnlyHighlight() {
+            // Re-renderiza a lista mantendo o filtro atual para atualizar a borda ativa
+            const query = normalizeText(document.getElementById('searchInput').value.trim());
+            const category = document.getElementById('categoryFilter').value;
+            const filtered = components.filter(item => {
+                const matchesCategory = category === 'ALL' || item.category === category;
+                if (!matchesCategory) return false;
+                if (!query) return true;
+                const searchable = normalizeText(`${item.name} ${item.shortName} ${item.tag} ${item.category} ${item.function} ${item.norm}`);
+                return searchable.includes(query);
+            });
+            renderComponentList(filtered);
+        }
+
+        function setDiagramMode(mode) {
+            diagramMode = mode;
+            const btnSymbol = document.getElementById('btnViewSymbol');
+            const btnWiring = document.getElementById('btnViewWiring');
+            const label = document.getElementById('diagramModeLabel');
+
+            if (mode === 'symbol') {
+                btnSymbol.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer bg-white dark:bg-sky-600 text-slate-900 dark:text-white shadow-sm';
+                btnWiring.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                label.textContent = 'MODO: SIMBOLOGIA NORMATIZADA (IEC/ABNT)';
+            } else {
+                btnWiring.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer bg-white dark:bg-sky-600 text-slate-900 dark:text-white shadow-sm';
+                btnSymbol.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                label.textContent = 'MODO: DIAGRAMA DE LIGAÇÃO / ESQUEMÁTICO';
+            }
+
+            renderDiagramSVG();
+        }
+
+        function renderDiagramSVG() {
+            const comp = components.find(c => c.id === selectedComponentId);
+            if (!comp) return;
+            const container = document.getElementById('svgContainer');
+            if (diagramMode === 'symbol') {
+                container.innerHTML = comp.svgSymbol;
+            } else {
+                container.innerHTML = comp.svgWiring || comp.svgSymbol;
+            }
+        }
+
+        // =========================================================================
+        // MODAL: ADICIONAR NOVA PEÇA (LOCALSTORAGE)
+        // =========================================================================
+        function openAddModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('addComponentForm').reset();
+            document.getElementById('customSvgWrapper').classList.add('hidden');
+        }
+
+        function toggleCustomSvgInput() {
+            const val = document.getElementById('newBaseSymbol').value;
+            const wrapper = document.getElementById('customSvgWrapper');
+            if (val === 'custom_svg') {
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        function getTemplateSVG(type, tag, name) {
+            if (type === 'contactor') {
+                return `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <line x1="110" y1="25" x2="110" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                        <rect x="85" y="75" width="50" height="50" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        <line x1="110" y1="125" x2="110" y2="175" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="110" y="104" text-anchor="middle" class="svg-fill-text font-mono text-xs font-bold">${tag}</text>
+                        <line x1="135" y1="100" x2="235" y2="100" class="svg-stroke-secondary" stroke-width="1.5" stroke-dasharray="5,4"/>
+                        <line x1="245" y1="25" x2="245" y2="75" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="245" y1="125" x2="225" y2="78" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="245" y1="125" x2="245" y2="175" class="svg-stroke-highlight" stroke-width="2.5"/>
+                    </svg>
+                `;
+            } else if (type === 'transformer') {
+                return `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <line x1="180" y1="20" x2="180" y2="50" class="svg-stroke" stroke-width="2.5"/>
+                        <circle cx="180" cy="80" r="30" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        <circle cx="180" cy="120" r="30" fill="none" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <line x1="180" y1="150" x2="180" y2="180" class="svg-stroke-highlight" stroke-width="2.5"/>
+                        <text x="225" y="104" class="svg-fill-text font-mono text-xs font-bold">${tag}</text>
+                    </svg>
+                `;
+            } else if (type === 'motor') {
+                return `
+                    <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                        <line x1="180" y1="20" x2="180" y2="55" class="svg-stroke" stroke-width="2.5"/>
+                        <circle cx="180" cy="105" r="48" fill="none" class="svg-stroke" stroke-width="2.5"/>
+                        <text x="180" y="110" text-anchor="middle" class="svg-fill-text font-mono text-lg font-bold">${tag}</text>
+                    </svg>
+                `;
+            }
+            // Padrão breaker / proteção
+            return `
+                <svg viewBox="0 0 360 200" class="w-full h-full max-w-md">
+                    <line x1="180" y1="25" x2="180" y2="75" class="svg-stroke" stroke-width="2.5"/>
+                    <line x1="180" y1="125" x2="155" y2="75" class="svg-stroke-highlight" stroke-width="2.5"/>
+                    <line x1="180" y1="125" x2="180" y2="175" class="svg-stroke" stroke-width="2.5"/>
+                    <text x="205" y="105" class="svg-fill-text font-mono text-xs font-bold">${tag} - ${name}</text>
+                </svg>
+            `;
+        }
+
+        function handleAddComponent(event) {
+            event.preventDefault();
+            const name = document.getElementById('newName').value.trim();
+            const tag = document.getElementById('newTag').value.trim();
+            const category = document.getElementById('newCategory').value;
+            const norm = document.getElementById('newNorm').value.trim() || 'IEC 60617';
+            const terminals = document.getElementById('newTerminals').value.trim() || 'Padrão do Fabricante';
+            const funcDesc = document.getElementById('newFunction').value.trim();
+            const principle = document.getElementById('newPrinciple').value.trim();
+            const applications = document.getElementById('newApplications').value.trim() || 'Quadros e painéis elétricos.';
+            const safety = document.getElementById('newSafety').value.trim() || 'Seguir normas de segurança NR-10.';
+            const symbolType = document.getElementById('newBaseSymbol').value;
+
+            let svgCode = '';
+            if (symbolType === 'custom_svg') {
+                svgCode = document.getElementById('newCustomSvg').value.trim() || getTemplateSVG('breaker', tag, name);
+            } else {
+                svgCode = getTemplateSVG(symbolType, tag, name);
+            }
+
+            const newComp = {
+                id: 'custom_' + Date.now(),
+                name: name,
+                shortName: name.split(' ')[0],
+                tag: tag,
+                designation: `TAG: ${tag}`,
+                category: category,
+                norm: norm,
+                terminals: terminals,
+                function: funcDesc,
+                principle: principle,
+                specs: [
+                    { label: 'Norma Técnica', value: norm },
+                    { label: 'Identificação (TAG)', value: tag },
+                    { label: 'Origem', value: 'Cadastro Personalizado (Local)' }
+                ],
+                applications: applications,
+                safety: safety,
+                svgSymbol: svgCode,
+                svgWiring: svgCode,
+                isCustom: true
+            };
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const customList = saved ? JSON.parse(saved) : [];
+                customList.push(newComp);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(customList));
+                
+                loadComponents();
+                filterComponents();
+                selectComponent(newComp.id);
+                closeAddModal();
+                showToast('Peça cadastrada e salva no navegador!');
+            } catch (e) {
+                showToast('Erro ao salvar no LocalStorage.', true);
+            }
+        }
+
+        function deleteCurrentCustomComponent() {
+            const comp = components.find(c => c.id === selectedComponentId);
+            if (!comp || !comp.isCustom) return;
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const customList = saved ? JSON.parse(saved) : [];
+                const updated = customList.filter(c => c.id !== comp.id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+
+                loadComponents();
+                filterComponents();
+                selectComponent(DEFAULT_COMPONENTS[0].id);
+                showToast('Peça personalizada removida.');
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // =========================================================================
+        // EXPORTAR JSON PARA GITHUB & COPIAR FICHA TÉCNICA
+        // =========================================================================
+        function exportDatabaseJSON() {
+            const dataStr = JSON.stringify(components, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'componentes-eletricos-eletrocad.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Banco de dados JSON exportado para commit no GitHub!');
+        }
+
+        function copyTechnicalSpec() {
+            const comp = components.find(c => c.id === selectedComponentId);
+            if (!comp) return;
+
+            const text = `COMPONENTE: ${comp.name} (${comp.tag})\nCATEGORIA: ${comp.category} | NORMA: ${comp.norm}\nBORNES: ${comp.terminals}\n\nFUNÇÃO:\n${comp.function}\n\nPRINCÍPIO DE FUNCIONAMENTO:\n${comp.principle}`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Ficha técnica copiada para a área de transferência!');
+            } catch (err) {
+                showToast('Não foi possível copiar o texto.', true);
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+
+            msg.textContent = message;
+            icon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-red-400' 
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
