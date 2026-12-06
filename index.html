@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EletroTech Docs | Catálogo Técnico & Simbologia Elétrica (IEC 60617 / NBR)</title>
+
+    <!-- Meta Tags Mobile & PWA -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EletroTech">
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+    <link id="pwaManifest" rel="manifest" href="">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -144,6 +153,11 @@
                 <button onclick="openAddModal()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-all cursor-pointer">
                     <i class="fa-solid fa-plus"></i>
                     <span class="hidden md:inline">Nova Peça</span>
+                </button>
+
+                <button id="installAppBtn" onclick="triggerPwaInstall()" title="Instalar Aplicativo no Celular / Tela Inicial" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span class="hidden sm:inline">Instalar App</span>
                 </button>
 
                 <button onclick="window.print()" title="Imprimir / Salvar PDF da Ficha Técnica" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all cursor-pointer">
@@ -449,32 +463,32 @@
                     <div>
                         <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Aplicações Práticas</label>
                         <input type="text" id="newApplications" placeholder="Ex: Controle de bombas de recalque" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-mono uppercase text-slate-600 dark:text-slate-400 mb-1">Dicas de Manutenção / Bancada</label>
-                        <input type="text" id="newSafety" placeholder="Ex: Ajustar sensibilidade conforme condutividade da água" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-sky-500 focus:outline-none">
-                    </div>
+    <!-- Modal: Instruções de Instalação PWA (iOS / Navegadores sem prompt automático) -->
+    <div id="installHelpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-cad-panel border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-500"></i>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Instalar no Celular</h3>
                 </div>
-
-                <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-                    <label class="block text-xs font-mono uppercase text-sky-600 dark:text-sky-400 font-bold">Simbologia Base (SVG)</label>
-                    <select id="newBaseSymbol" onchange="toggleCustomSvgInput()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none">
-                        <option value="contactor">Bobina e Contato Auxiliar (Relé / Contator)</option>
-                        <option value="breaker">Chave Seccionadora / Proteção (Disjuntor)</option>
-                        <option value="sensor">Bloco Eletrônico / Sensor 3 Fios</option>
-                        <option value="motor">Máquina Rotativa / Carga</option>
-                        <option value="custom_svg">Colar Código SVG Personalizado</option>
-                    </select>
-                    <div id="customSvgWrapper" class="hidden">
-                        <textarea id="newCustomSvg" rows="3" placeholder='<svg viewBox="0 0 360 200">...</svg>' class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono focus:outline-none"></textarea>
-                    </div>
+                <button type="button" onclick="closeInstallHelpModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm text-slate-600 dark:text-slate-300">
+                <p>Instale o <strong>EletroTech Docs</strong> na tela inicial do seu smartphone para acesso rápido em campo:</p>
+                <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                    <p class="font-mono text-xs font-bold uppercase text-sky-600 dark:text-sky-400"><i class="fa-brands fa-android mr-1.5"></i>Android (Chrome / Edge)</p>
+                    <p class="text-xs leading-relaxed">Toque no menu <strong>⋮</strong> (canto superior direito) e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
                 </div>
-
-                <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
-                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 rounded-lg text-sm font-medium bg-sky-600 hover:bg-sky-700 text-white shadow-sm cursor-pointer">Salvar Componente</button>
+                <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                    <p class="font-mono text-xs font-bold uppercase text-amber-600 dark:text-amber-400"><i class="fa-brands fa-apple mr-1.5"></i>iPhone / iPad (Safari)</p>
+                    <p class="text-xs leading-relaxed">Toque no ícone <strong>Compartilhar</strong> <i class="fa-solid fa-arrow-up-from-bracket text-sky-500"></i> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.</p>
                 </div>
-            </form>
+                <div class="flex justify-end pt-1">
+                    <button type="button" onclick="closeInstallHelpModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-sky-600 hover:bg-sky-700 text-white cursor-pointer">Entendi</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1073,7 +1087,114 @@
         let activeCategory = 'ALL';
         let diagramMode = 'symbol'; // 'symbol' ou 'wiring'
         let currentZoom = 1.0;
+        let deferredInstallPrompt = null;
         const STORAGE_KEY = 'eletrotech_docs_custom_v1';
+
+        // =========================================================================
+        // INICIALIZAÇÃO PWA (ÍCONE SVG, MANIFESTO DINÂMICO, SW & PROMPT NATIVO)
+        // =========================================================================
+        function initPWA() {
+            const appIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#bg)"/><rect x="36" y="36" width="440" height="440" rx="88" fill="none" stroke="#38bdf8" stroke-width="10" stroke-opacity="0.45"/><path d="M286 92L144 282h104l-22 138 142-190H264z" fill="#f59e0b" stroke="#fef3c7" stroke-width="8" stroke-linejoin="round"/></svg>`;
+            const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(appIconSvg);
+
+            const appleIconLink = document.getElementById('appleTouchIcon');
+            if (appleIconLink) appleIconLink.href = iconDataUri;
+
+            const manifestObj = {
+                name: 'EletroTech Docs - Catálogo Técnico',
+                short_name: 'EletroTech',
+                description: 'Catálogo técnico de componentes elétricos, simbologia IEC 60617 e diagramas de bornes.',
+                start_url: './',
+                display: 'standalone',
+                background_color: '#0f172a',
+                theme_color: '#0f172a',
+                orientation: 'any',
+                icons: [
+                    {
+                        src: iconDataUri,
+                        sizes: '192x192',
+                        type: 'image/svg+xml',
+                        purpose: 'any maskable'
+                    },
+                    {
+                        src: iconDataUri,
+                        sizes: '512x512',
+                        type: 'image/svg+xml',
+                        purpose: 'any maskable'
+                    }
+                ]
+            };
+
+            try {
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwaManifest');
+                if (manifestLink) manifestLink.href = manifestUrl;
+            } catch (err) {
+                const manifestLink = document.getElementById('pwaManifest');
+                if (manifestLink) {
+                    manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+                }
+            }
+
+            // Registro seguro de Service Worker via Blob URL
+            if ('serviceWorker' in navigator) {
+                try {
+                    const swCode = `
+                        const CACHE_NAME = 'eletrotech-docs-v1';
+                        self.addEventListener('install', (event) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener('fetch', (event) => {
+                            event.respondWith(
+                                fetch(event.request).catch(() => caches.match(event.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {
+                        // Fallback silencioso caso o ambiente/navegador restrinja SW por Blob
+                    });
+                } catch (e) {
+                    // Fallback seguro
+                }
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                showToast('Aplicativo instalado na tela inicial!');
+            });
+        }
+
+        async function triggerPwaInstall() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('Instalação iniciada!');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                const modal = document.getElementById('installHelpModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeInstallHelpModal() {
+            const modal = document.getElementById('installHelpModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
 
         // =========================================================================
         // NORMALIZAÇÃO E BUSCA INTELIGENTE
@@ -1091,6 +1212,7 @@
         // INICIALIZAÇÃO
         // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
+            initPWA();
             initTheme();
             loadComponents();
             renderQuickChips();
